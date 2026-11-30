@@ -4,7 +4,7 @@ Học từ video YouTube: nghe từng câu, điền từ còn thiếu, kiểm tr
 
 ## Mở ứng dụng
 
-Giải nén `release/Haru-Portable-0.9.2.zip`, giữ nguyên thư mục **HaruData** bên cạnh **Haru.exe**, rồi mở Haru.exe trên Windows 10/11 x64. Không cần cài Node.js hay .NET. Bản phát triển chưa có chữ ký số và chưa được đưa lên Microsoft Store. Bản mới dùng tiếp dữ liệu và lịch ôn từ các bản trước; lần chạy portable đầu tiên sẽ sao chép dữ liệu cũ nếu thư mục mới chưa có learning.json, không ghi đè dữ liệu đã có.
+Giải nén `release/Haru-Portable-0.9.3.zip`, giữ nguyên thư mục **HaruData** bên cạnh **Haru.exe**, rồi mở Haru.exe trên Windows 10/11 x64. Không cần cài Node.js hay .NET. Bản phát triển chưa có chữ ký số và chưa được đưa lên Microsoft Store. Bản mới dùng tiếp dữ liệu và lịch ôn từ các bản trước; lần chạy portable đầu tiên sẽ sao chép dữ liệu cũ nếu thư mục mới chưa có learning.json, không ghi đè dữ liệu đã có.
 
 ## Cách học
 
@@ -79,14 +79,14 @@ Bài mẫu dùng giọng đọc tổng hợp, không gắn với một video. Gi
 
 ## Dữ liệu và sao lưu
 
-- **Sao lưu lên Google Drive:** tạo thư mục `Haru/Backups` trong vùng đồng bộ Drive for desktop. Sau mỗi buổi học, dùng **Cài đặt → Xuất gói chuyển máy (.zip)** và đặt tên theo ngày giờ, ví dụ `Haru-data-2026-11-30_21-00.zip`. Giữ 30 bản theo ngày và 12 bản theo tháng để khôi phục được nhiều thời điểm. Kiểm tra Drive báo đồng bộ xong trước khi chuyển máy. Mã nguồn trên GitHub và bản sao dữ liệu học trên Drive được lưu riêng. Khi khôi phục, đóng Haru và giữ một bản sao thư mục HaruData hiện tại trước khi giải nén bản đã chọn cạnh Haru.exe.
+- **Google Drive tự động:** đăng nhập Google Drive for desktop, vào **Cài đặt → Google Drive tự động → Chọn thư mục Google Drive** một lần. Haru tự ghi từ, sổ từ, lịch ôn và dữ liệu học sau thay đổi (gom trong khoảng 2 giây), thử lại khi ổ Drive khả dụng và ghi lần cuối khi thoát. Drive for desktop phụ trách tải lên đám mây; Haru chỉ xác nhận ghi vào thư mục trên máy. Mỗi máy có thư mục riêng trong Haru để tránh ghi đè giữa các máy. **Khôi phục dữ liệu từ Drive** mở bản learning.json để xem và xác nhận khôi phục. Ngừng đồng bộ giữ lại các tệp đã ghi. Liên kết thư mục được lưu riêng trên máy. Đây là cơ chế tự đẩy dữ liệu một chiều; để dùng dữ liệu từ máy khác, chọn Khôi phục dữ liệu từ Drive.
 - Với EXE portable: bài học, từ mới, ví dụ đã lưu, lịch ôn, đáp án và tùy chọn nằm trong **HaruData/learning.json**, cạnh EXE. Bộ 10.051 từ nằm ở **HaruData/vocabulary.json**. Cùng thư mục có nguồn/giấy phép và checksum.
-- **Chuyển máy:** chép cả Haru.exe và HaruData, hoặc dùng **Cài đặt → Xuất gói chuyển máy (.zip)** rồi giải nén cạnh EXE trên máy mới. Gói ZIP chứa bộ từ, ví dụ và tiến độ tại lúc xuất. Sau khi học thêm cần xuất lại hoặc chép lại HaruData để mang theo trạng thái mới nhất. Không có đồng bộ đám mây tự động.
+- **Chuyển máy:** chép cả Haru.exe và HaruData, hoặc dùng **Cài đặt → Xuất gói chuyển máy (.zip)** rồi giải nén cạnh EXE trên máy mới. Gói ZIP chứa bộ từ, ví dụ và tiến độ tại lúc xuất. Sau khi học thêm cần xuất lại hoặc chép lại HaruData để mang theo trạng thái mới nhất. Có thể bật Google Drive tự động trong Cài đặt.
 - **Cài đặt → Mở thư mục dữ liệu** cho biết vị trí tệp thực tế. Khi chạy mã nguồn/phát triển, dữ liệu vẫn ở `%APPDATA%/haru-korean/`.
 - Khóa dịch được mã hóa bằng Windows DPAPI, lưu riêng theo máy ở `%APPDATA%/haru-korean/translator.json`. Khóa và bộ nhớ đệm trình duyệt không nằm trong gói chuyển máy. Trên máy mới cấu hình lại khóa nếu dùng Microsoft Translator; bộ từ ngoại tuyến không cần khóa.
 - **Cài đặt → Xuất bản sao lưu** tạo JSON để chuyển máy. **Khôi phục dữ liệu** kiểm tra định dạng và yêu cầu xác nhận trước khi thay thế dữ liệu hiện tại.
 - **Bản sao tự động:** `HaruData/backups/learning-<mốc thời gian>-<uuid>.json`, giữ tối đa 12 bản. Lưu trạng thái trước thay đổi đầu phiên, tối đa mỗi 5 phút khi tiếp tục thay đổi, và trước khi xóa từ/bài học/lịch sử. **Cài đặt → Bản sao tự động** xem ngày, số từ/bài và khôi phục; có nút tạo bản sao ngay. Trước mọi lần khôi phục (kể cả nhập JSON), app tạo điểm quay lại. Tệp hỏng bị đánh dấu, không cho khôi phục. Các bản này chỉ có dữ liệu học, không có khóa dịch. Gói chuyển máy và thư mục portable mang theo lịch sử sao lưu.
-- Không có tài khoản hay đồng bộ đám mây. Video/phụ đề gửi đến YouTube; câu ví dụ đang xem hoặc từ bấm dịch được gửi đến nhà cung cấp dịch khi chưa có nghĩa đã lưu. Dịch vụ Microsoft cần khóa, kết nối mạng và hạn mức Azure; có thể phát sinh phí theo tài khoản của bạn.
+- Haru dùng thư mục Drive for desktop đã đăng nhập để tự ghi dữ liệu khi bật tùy chọn Google Drive. Video/phụ đề gửi đến YouTube; câu ví dụ đang xem hoặc từ bấm dịch được gửi đến nhà cung cấp dịch khi chưa có nghĩa đã lưu. Dịch vụ Microsoft cần khóa, kết nối mạng và hạn mức Azure; có thể phát sinh phí theo tài khoản của bạn.
 
 ## Phát triển
 

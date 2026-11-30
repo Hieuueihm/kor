@@ -7,6 +7,7 @@ let window, origin, server, core;
 let writeQueue = Promise.resolve();
 let backups;
 let exampleTranslations;
+let driveSync;
 let referenceContract;
 app.setName('Haru');
 const storage = require('./storage.cjs').configureStorage(app);
@@ -43,6 +44,7 @@ async function atomicWrite(file, value) {
     if (file === dataFile()) await backups.beforeWrite(value);
     await fs.writeFile(file + '.tmp', JSON.stringify(value, null, 2), 'utf8');
     await fs.rename(file + '.tmp', file);
+    if (file === dataFile() || file === path.join(storage.root, 'example-translations.json')) driveSync?.schedule();
   });
   writeQueue = next;
   return next;
@@ -71,6 +73,24 @@ async function translateExampleWithMicrosoft(text) {
   return result[0].translations[0].text;
 }
 function registerIPC() {
+  handle('drive:status', () => driveSync.status());
+  handle('drive:connect', async () => {
+    const chosen = await dialog.showOpenDialog(window, { title: 'Chọn thư mục Google Drive đã đồng bộ trên máy', properties: ['openDirectory'] });
+    if (chosen.canceled) return driveSync.status();
+    await writeQueue;
+    await getCatalog();
+    return driveSync.connect(chosen.filePaths[0]);
+  });
+  handle('drive:disconnect', () => driveSync.disconnect());
+  handle('drive:retry', async () => { driveSync.schedule(); await driveSync.flush(); return driveSync.status(); });
+  handle('drive:folder', async () => { const folder = driveSync.status().folder; if (folder) await shell.openPath(folder); });
+  handle('drive:restore', async () => {
+    const chosen = await dialog.showOpenDialog(window, { title: 'Chọn learning.json trong thư mục Drive để khôi phục', defaultPath: driveSync.status().folder || undefined, filters: [{ name: 'Dữ liệu Haru', extensions: ['json'] }], properties: ['openFile'] });
+    if (chosen.canceled) return null;
+    const file = chosen.filePaths[0];
+    if ((await fs.stat(file)).size > 100_000_000) throw new Error('Tệp dữ liệu quá lớn.');
+    return core.validateState(JSON.parse(await fs.readFile(file, 'utf8')));
+  });
   handle('example:translate', text => exampleTranslations.translate(text));
   handle('review:image', () => require('./review-images.cjs')({ dialog, nativeImage, window }));
   handle('review:image-credits', () => shell.openExternal('https://openmoji.org/'));
@@ -212,6 +232,9 @@ if (primaryInstance) app.whenReady().then(async () => {
   referenceContract = await import('../shared/reference.mjs');
   backups = require('./backups.cjs')(storage.root, core.validateState);
   exampleTranslations = require('./example-translations.cjs').createTranslations({ root: storage.root, write: atomicWrite, microsoft: translateExampleWithMicrosoft });
+  driveSync = require('./drive-sync.cjs')({ root: storage.root, profileRoot: storage.profileRoot, validate: core.validateState, translations: exampleTranslations });
+  await driveSync.init();
+  if (driveSync.status().folder) driveSync.schedule();
   origin = new URL(await serveApp()).origin;
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
   window = new BrowserWindow({ width: 1440, height: 960, minWidth: 1080, minHeight: 760, backgroundColor: '#f8f9fb', title: 'Haru · Học tiếng Hàn', icon: path.join(__dirname, '../assets/haru.ico'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false } });
@@ -226,5 +249,5 @@ app.on('before-quit', event => {
   if (quitting) return;
   event.preventDefault();
   quitting = true;
-  writeQueue.catch(() => {}).finally(() => { server?.close(); app.quit(); });
+  writeQueue.catch(() => {}).then(() => driveSync?.flush()).finally(() => { server?.close(); app.quit(); });
 });
