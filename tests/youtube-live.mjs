@@ -3,7 +3,7 @@ import executablePath from 'electron';
 import { mkdtemp, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { exercise, normalize } from '../shared/core.mjs';
+import { exercise, normalize, segmentEnd } from '../shared/core.mjs';
 const env = { ...process.env, HARU_TEST_DATA: await mkdtemp(path.join(tmpdir(), 'haru-youtube-')) };
 delete env.ELECTRON_RUN_AS_NODE;
 const application = await electron.launch({ executablePath: process.env.HARU_EXECUTABLE || executablePath, args: process.env.HARU_EXECUTABLE ? [] : ['.'], env });
@@ -27,6 +27,8 @@ try {
   const lesson = await page.evaluate(async () => (await window.haru.load()).lessons[0]);
   await expect(page.getByText('Đang chờ đáp án', { exact: true })).toBeVisible({ timeout: 12000 });
   await expect(async () => expect(await frame.locator('video').evaluate(video => video.paused)).toBe(true)).toPass({ timeout: 3000 });
+  const pausedTime = await frame.locator('video').evaluate(video => video.currentTime);
+  expect(pausedTime).toBeLessThan(segmentEnd(lesson.segments, 0) + 0.03);
   const firstQuestion = exercise(lesson.segments[0].text);
   await page.getByRole('textbox', { name: 'Từ còn thiếu' }).fill(normalize(firstQuestion.blanks[0].word));
   await page.getByRole('textbox', { name: 'Từ còn thiếu' }).press('Enter');
@@ -44,7 +46,7 @@ try {
   // Native timeline scrub backwards keeps the form and highlighted subtitle in sync.
   await frame.locator('video').evaluate(video => { video.currentTime = 3.1; video.pause(); });
   await expect(page.locator('.exercise-meta')).toContainText('CÂU 01', { timeout: 5000 });
-  await expect(page.locator('.live-subtitle-row[aria-current="true"] strong')).not.toContainText(normalize(firstQuestion.blanks[0].word));
+  await expect(page.locator('.live-subtitle-row[aria-current="true"] strong')).toContainText(normalize(firstQuestion.blanks[0].word));
   await expect(async () => expect(await page.locator('.live-subtitle-list').evaluate(list => list.scrollTop)).toBeLessThan(2)).toPass({ timeout: 3000 });
   await mkdir('test-results', { recursive: true });
   await page.evaluate(() => window.scrollTo(0, 0));

@@ -1,0 +1,2786 @@
+{
+  "version": 1,
+  "source": "OpenMoji 16.0.0",
+  "sourceUrl": "https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "concepts": [
+    {
+      "id": "1F35A",
+      "label": "cơm",
+      "meanings": [
+        "cơm",
+        "cơm trắng"
+      ],
+      "words": [
+        "밥",
+        "쌀밥"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F34E",
+      "label": "táo",
+      "meanings": [
+        "táo",
+        "quả táo"
+      ],
+      "words": [
+        "사과"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F350",
+      "label": "lê",
+      "meanings": [
+        "lê",
+        "quả lê"
+      ],
+      "words": [
+        "배"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F34C",
+      "label": "chuối",
+      "meanings": [
+        "chuối",
+        "quả chuối"
+      ],
+      "words": [
+        "바나나"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F34A",
+      "label": "cam",
+      "meanings": [
+        "cam",
+        "quả cam"
+      ],
+      "words": [
+        "오렌지"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F34A",
+      "label": "quýt",
+      "meanings": [
+        "quýt",
+        "quả quýt"
+      ],
+      "words": [
+        "귤"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F347",
+      "label": "nho",
+      "meanings": [
+        "nho",
+        "quả nho"
+      ],
+      "words": [
+        "포도"
+      ],
+      "author": "Hend Hourani"
+    },
+    {
+      "id": "1F349",
+      "label": "dưa hấu",
+      "meanings": [
+        "dưa hấu"
+      ],
+      "words": [
+        "수박"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F353",
+      "label": "dâu tây",
+      "meanings": [
+        "dâu tây"
+      ],
+      "words": [
+        "딸기"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F351",
+      "label": "đào",
+      "meanings": [
+        "quả đào"
+      ],
+      "words": [
+        "복숭아"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F352",
+      "label": "anh đào",
+      "meanings": [
+        "anh đào",
+        "quả anh đào"
+      ],
+      "words": [
+        "체리"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F34D",
+      "label": "dứa",
+      "meanings": [
+        "dứa",
+        "quả dứa",
+        "thơm"
+      ],
+      "words": [
+        "파인애플"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F34B",
+      "label": "chanh",
+      "meanings": [
+        "chanh",
+        "quả chanh"
+      ],
+      "words": [
+        "레몬"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F96D",
+      "label": "xoài",
+      "meanings": [
+        "xoài",
+        "quả xoài"
+      ],
+      "words": [
+        "망고"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "1F95D",
+      "label": "kiwi",
+      "meanings": [
+        "kiwi"
+      ],
+      "words": [
+        "키위"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F345",
+      "label": "cà chua",
+      "meanings": [
+        "cà chua"
+      ],
+      "words": [
+        "토마토"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F955",
+      "label": "cà rốt",
+      "meanings": [
+        "cà rốt"
+      ],
+      "words": [
+        "당근"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F954",
+      "label": "khoai tây",
+      "meanings": [
+        "khoai tây"
+      ],
+      "words": [
+        "감자"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F9C5",
+      "label": "hành tây",
+      "meanings": [
+        "hành tây"
+      ],
+      "words": [
+        "양파"
+      ],
+      "author": "Yasmin Abdullahi"
+    },
+    {
+      "id": "1F9C4",
+      "label": "tỏi",
+      "meanings": [
+        "tỏi"
+      ],
+      "words": [
+        "마늘"
+      ],
+      "author": "Yasmin Abdullahi"
+    },
+    {
+      "id": "1F33D",
+      "label": "ngô",
+      "meanings": [
+        "ngô",
+        "bắp"
+      ],
+      "words": [
+        "옥수수"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F952",
+      "label": "dưa chuột",
+      "meanings": [
+        "dưa chuột",
+        "dưa leo"
+      ],
+      "words": [
+        "오이"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F966",
+      "label": "súp lơ xanh",
+      "meanings": [
+        "súp lơ xanh",
+        "bông cải xanh"
+      ],
+      "words": [
+        "브로콜리"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F346",
+      "label": "cà tím",
+      "meanings": [
+        "cà tím"
+      ],
+      "words": [
+        "가지"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F344",
+      "label": "nấm",
+      "meanings": [
+        "nấm"
+      ],
+      "words": [
+        "버섯"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F95C",
+      "label": "lạc",
+      "meanings": [
+        "lạc",
+        "đậu phộng"
+      ],
+      "words": [
+        "땅콩"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F330",
+      "label": "hạt dẻ",
+      "meanings": [
+        "hạt dẻ"
+      ],
+      "words": [
+        "밤"
+      ],
+      "author": "Hend Hourani"
+    },
+    {
+      "id": "1F35E",
+      "label": "bánh mì",
+      "meanings": [
+        "bánh mì"
+      ],
+      "words": [
+        "빵"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F950",
+      "label": "bánh sừng bò",
+      "meanings": [
+        "bánh sừng bò"
+      ],
+      "words": [
+        "크루아상"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F95A",
+      "label": "trứng",
+      "meanings": [
+        "trứng",
+        "trứng gà"
+      ],
+      "words": [
+        "달걀",
+        "계란"
+      ],
+      "author": "Niklas Kuntz"
+    },
+    {
+      "id": "1F969",
+      "label": "thịt",
+      "meanings": [
+        "thịt",
+        "thịt bò"
+      ],
+      "words": [
+        "고기",
+        "쇠고기",
+        "소고기"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F357",
+      "label": "thịt gà",
+      "meanings": [
+        "thịt gà",
+        "đùi gà"
+      ],
+      "words": [
+        "닭고기"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F41F",
+      "label": "cá",
+      "meanings": [
+        "cá"
+      ],
+      "words": [
+        "물고기",
+        "생선"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F990",
+      "label": "tôm",
+      "meanings": [
+        "tôm"
+      ],
+      "words": [
+        "새우"
+      ],
+      "author": "Robert Winslow"
+    },
+    {
+      "id": "1F980",
+      "label": "cua",
+      "meanings": [
+        "cua"
+      ],
+      "words": [
+        "게"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F991",
+      "label": "mực",
+      "meanings": [
+        "mực",
+        "mực ống"
+      ],
+      "words": [
+        "오징어"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F354",
+      "label": "hamburger",
+      "meanings": [
+        "hamburger",
+        "bánh hamburger"
+      ],
+      "words": [
+        "햄버거"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F355",
+      "label": "pizza",
+      "meanings": [
+        "pizza",
+        "bánh pizza"
+      ],
+      "words": [
+        "피자"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F35D",
+      "label": "mì Ý",
+      "meanings": [
+        "mì ý",
+        "spaghetti"
+      ],
+      "words": [
+        "스파게티"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F35C",
+      "label": "mì",
+      "meanings": [
+        "mì",
+        "mì nước",
+        "mì ăn liền"
+      ],
+      "words": [
+        "국수",
+        "라면"
+      ],
+      "author": "Hend Hourani"
+    },
+    {
+      "id": "1F35B",
+      "label": "cơm cà ri",
+      "meanings": [
+        "cơm cà ri",
+        "cà ri"
+      ],
+      "words": [
+        "카레"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "1F95F",
+      "label": "bánh bao",
+      "meanings": [
+        "bánh bao",
+        "mandu",
+        "màn thầu"
+      ],
+      "words": [
+        "만두"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "1F957",
+      "label": "salad",
+      "meanings": [
+        "salad",
+        "xa lát"
+      ],
+      "words": [
+        "샐러드"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "1F9C0",
+      "label": "phô mai",
+      "meanings": [
+        "phô mai",
+        "pho mát"
+      ],
+      "words": [
+        "치즈"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F9C8",
+      "label": "bơ",
+      "meanings": [
+        "bơ",
+        "bơ sữa"
+      ],
+      "words": [
+        "버터"
+      ],
+      "author": "Evelyn Soos"
+    },
+    {
+      "id": "1F382",
+      "label": "bánh kem",
+      "meanings": [
+        "bánh kem",
+        "bánh ga tô",
+        "bánh sinh nhật"
+      ],
+      "words": [
+        "케이크"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F36A",
+      "label": "bánh quy",
+      "meanings": [
+        "bánh quy"
+      ],
+      "words": [
+        "쿠키"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F36B",
+      "label": "sô cô la",
+      "meanings": [
+        "sô cô la",
+        "sôcôla"
+      ],
+      "words": [
+        "초콜릿"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F368",
+      "label": "kem",
+      "meanings": [
+        "kem",
+        "kem lạnh"
+      ],
+      "words": [
+        "아이스크림"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F366",
+      "label": "kem ốc quế",
+      "meanings": [
+        "kem ốc quế"
+      ],
+      "words": [
+        "소프트아이스크림"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F36F",
+      "label": "mật ong",
+      "meanings": [
+        "mật ong"
+      ],
+      "words": [
+        "꿀"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F9C2",
+      "label": "muối",
+      "meanings": [
+        "muối"
+      ],
+      "words": [
+        "소금"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "2615",
+      "label": "cà phê",
+      "meanings": [
+        "cà phê",
+        "cafe"
+      ],
+      "words": [
+        "커피"
+      ],
+      "author": "Alexander Müller"
+    },
+    {
+      "id": "1F375",
+      "label": "trà",
+      "meanings": [
+        "trà",
+        "chè",
+        "nước trà"
+      ],
+      "words": [
+        "차",
+        "녹차",
+        "홍차"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F95B",
+      "label": "sữa",
+      "meanings": [
+        "sữa",
+        "sữa bò"
+      ],
+      "words": [
+        "우유"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F37A",
+      "label": "bia",
+      "meanings": [
+        "bia"
+      ],
+      "words": [
+        "맥주"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F377",
+      "label": "rượu vang",
+      "meanings": [
+        "rượu vang",
+        "rượu nho"
+      ],
+      "words": [
+        "포도주",
+        "와인"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F964",
+      "label": "nước giải khát",
+      "meanings": [
+        "nước giải khát",
+        "nước ngọt"
+      ],
+      "words": [
+        "음료수"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F372",
+      "label": "nồi thức ăn",
+      "meanings": [
+        "canh",
+        "súp",
+        "món hầm"
+      ],
+      "words": [
+        "국",
+        "찌개",
+        "수프"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F37D",
+      "label": "ăn",
+      "meanings": [
+        "ăn",
+        "ăn uống",
+        "bữa ăn"
+      ],
+      "words": [
+        "먹다",
+        "식사"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F373",
+      "label": "nấu ăn",
+      "meanings": [
+        "nấu ăn",
+        "nấu nướng",
+        "nấu"
+      ],
+      "words": [
+        "요리",
+        "요리하다"
+      ],
+      "author": "Miriam Vollmeier"
+    },
+    {
+      "id": "1F415",
+      "label": "chó",
+      "meanings": [
+        "chó",
+        "con chó"
+      ],
+      "words": [
+        "개",
+        "강아지"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F408",
+      "label": "mèo",
+      "meanings": [
+        "mèo",
+        "con mèo"
+      ],
+      "words": [
+        "고양이"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F407",
+      "label": "thỏ",
+      "meanings": [
+        "thỏ",
+        "con thỏ"
+      ],
+      "words": [
+        "토끼"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F401",
+      "label": "chuột",
+      "meanings": [
+        "chuột",
+        "con chuột"
+      ],
+      "words": [
+        "쥐"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F439",
+      "label": "chuột hamster",
+      "meanings": [
+        "chuột hamster"
+      ],
+      "words": [
+        "햄스터"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F40E",
+      "label": "ngựa",
+      "meanings": [
+        "ngựa",
+        "con ngựa"
+      ],
+      "words": [
+        "말"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F404",
+      "label": "bò",
+      "meanings": [
+        "bò",
+        "con bò"
+      ],
+      "words": [
+        "소"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F416",
+      "label": "lợn",
+      "meanings": [
+        "lợn",
+        "heo",
+        "con lợn"
+      ],
+      "words": [
+        "돼지"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F414",
+      "label": "gà",
+      "meanings": [
+        "gà",
+        "con gà"
+      ],
+      "words": [
+        "닭"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F986",
+      "label": "vịt",
+      "meanings": [
+        "vịt",
+        "con vịt"
+      ],
+      "words": [
+        "오리"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F426",
+      "label": "chim",
+      "meanings": [
+        "chim",
+        "con chim"
+      ],
+      "words": [
+        "새"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F427",
+      "label": "chim cánh cụt",
+      "meanings": [
+        "chim cánh cụt"
+      ],
+      "words": [
+        "펭귄"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F418",
+      "label": "voi",
+      "meanings": [
+        "voi",
+        "con voi"
+      ],
+      "words": [
+        "코끼리"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F405",
+      "label": "hổ",
+      "meanings": [
+        "hổ",
+        "cọp",
+        "con hổ"
+      ],
+      "words": [
+        "호랑이"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F981",
+      "label": "sư tử",
+      "meanings": [
+        "sư tử"
+      ],
+      "words": [
+        "사자"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F412",
+      "label": "khỉ",
+      "meanings": [
+        "khỉ",
+        "con khỉ"
+      ],
+      "words": [
+        "원숭이"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F43B",
+      "label": "gấu",
+      "meanings": [
+        "gấu",
+        "con gấu"
+      ],
+      "words": [
+        "곰"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F98A",
+      "label": "cáo",
+      "meanings": [
+        "cáo",
+        "con cáo"
+      ],
+      "words": [
+        "여우"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F43A",
+      "label": "sói",
+      "meanings": [
+        "sói",
+        "chó sói"
+      ],
+      "words": [
+        "늑대"
+      ],
+      "author": "Sofie Ascherl"
+    },
+    {
+      "id": "1F40D",
+      "label": "rắn",
+      "meanings": [
+        "rắn",
+        "con rắn"
+      ],
+      "words": [
+        "뱀"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F422",
+      "label": "rùa",
+      "meanings": [
+        "rùa",
+        "con rùa"
+      ],
+      "words": [
+        "거북이"
+      ],
+      "author": "Robert Winslow"
+    },
+    {
+      "id": "1F438",
+      "label": "ếch",
+      "meanings": [
+        "ếch",
+        "con ếch"
+      ],
+      "words": [
+        "개구리"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F98B",
+      "label": "bướm",
+      "meanings": [
+        "bướm",
+        "con bướm"
+      ],
+      "words": [
+        "나비"
+      ],
+      "author": "Robert Winslow"
+    },
+    {
+      "id": "1F41D",
+      "label": "ong",
+      "meanings": [
+        "ong",
+        "ong mật"
+      ],
+      "words": [
+        "벌"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F41C",
+      "label": "kiến",
+      "meanings": [
+        "kiến",
+        "con kiến"
+      ],
+      "words": [
+        "개미"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F577",
+      "label": "nhện",
+      "meanings": [
+        "nhện",
+        "con nhện"
+      ],
+      "words": [
+        "거미"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F40B",
+      "label": "cá voi",
+      "meanings": [
+        "cá voi"
+      ],
+      "words": [
+        "고래"
+      ],
+      "author": "Kris Kowal"
+    },
+    {
+      "id": "1F42C",
+      "label": "cá heo",
+      "meanings": [
+        "cá heo"
+      ],
+      "words": [
+        "돌고래"
+      ],
+      "author": "Kris Kowal"
+    },
+    {
+      "id": "1F988",
+      "label": "cá mập",
+      "meanings": [
+        "cá mập"
+      ],
+      "words": [
+        "상어"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F419",
+      "label": "bạch tuộc",
+      "meanings": [
+        "bạch tuộc"
+      ],
+      "words": [
+        "문어"
+      ],
+      "author": "Selina Bauder"
+    },
+    {
+      "id": "1F3EB",
+      "label": "trường học",
+      "meanings": [
+        "trường học",
+        "trường"
+      ],
+      "words": [
+        "학교"
+      ],
+      "author": "Niklas Kuntz"
+    },
+    {
+      "id": "1F3E5",
+      "label": "bệnh viện",
+      "meanings": [
+        "bệnh viện"
+      ],
+      "words": [
+        "병원"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3E6",
+      "label": "ngân hàng",
+      "meanings": [
+        "ngân hàng"
+      ],
+      "words": [
+        "은행"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3E0",
+      "label": "ngôi nhà",
+      "meanings": [
+        "nhà",
+        "ngôi nhà"
+      ],
+      "words": [
+        "집",
+        "주택"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3E8",
+      "label": "khách sạn",
+      "meanings": [
+        "khách sạn"
+      ],
+      "words": [
+        "호텔"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3E4",
+      "label": "bưu điện",
+      "meanings": [
+        "bưu điện"
+      ],
+      "words": [
+        "우체국"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3EA",
+      "label": "cửa hàng tiện lợi",
+      "meanings": [
+        "cửa hàng tiện lợi"
+      ],
+      "words": [
+        "편의점"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3ED",
+      "label": "nhà máy",
+      "meanings": [
+        "nhà máy",
+        "xí nghiệp"
+      ],
+      "words": [
+        "공장"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F3E2",
+      "label": "văn phòng",
+      "meanings": [
+        "văn phòng",
+        "công ty"
+      ],
+      "words": [
+        "사무실",
+        "회사"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "26EA",
+      "label": "nhà thờ",
+      "meanings": [
+        "nhà thờ"
+      ],
+      "words": [
+        "교회"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F4DA",
+      "label": "sách và học tập",
+      "meanings": [
+        "sách",
+        "học",
+        "học tập",
+        "học hành"
+      ],
+      "words": [
+        "책",
+        "공부",
+        "공부하다"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F4D6",
+      "label": "đọc sách",
+      "meanings": [
+        "đọc",
+        "đọc sách"
+      ],
+      "words": [
+        "읽다",
+        "독서"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "270F",
+      "label": "bút chì",
+      "meanings": [
+        "bút chì"
+      ],
+      "words": [
+        "연필"
+      ],
+      "author": "Rana Cakir"
+    },
+    {
+      "id": "1F58A",
+      "label": "bút máy",
+      "meanings": [
+        "bút",
+        "bút máy",
+        "bút mực"
+      ],
+      "words": [
+        "펜",
+        "만년필"
+      ],
+      "author": "Rana Cakir"
+    },
+    {
+      "id": "1F58D",
+      "label": "bút sáp",
+      "meanings": [
+        "bút sáp",
+        "sáp màu"
+      ],
+      "words": [
+        "크레용"
+      ],
+      "author": "Rana Cakir"
+    },
+    {
+      "id": "1F4D3",
+      "label": "vở",
+      "meanings": [
+        "vở",
+        "quyển vở"
+      ],
+      "words": [
+        "공책",
+        "노트"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F392",
+      "label": "cặp sách",
+      "meanings": [
+        "cặp",
+        "cặp sách",
+        "ba lô"
+      ],
+      "words": [
+        "책가방",
+        "배낭"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F393",
+      "label": "tốt nghiệp",
+      "meanings": [
+        "tốt nghiệp"
+      ],
+      "words": [
+        "졸업"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F5A5",
+      "label": "máy tính",
+      "meanings": [
+        "máy tính",
+        "máy tính bàn"
+      ],
+      "words": [
+        "컴퓨터"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F4BB",
+      "label": "máy tính xách tay",
+      "meanings": [
+        "máy tính xách tay",
+        "laptop"
+      ],
+      "words": [
+        "노트북"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F4F1",
+      "label": "điện thoại",
+      "meanings": [
+        "điện thoại",
+        "điện thoại di động"
+      ],
+      "words": [
+        "전화",
+        "휴대폰",
+        "휴대전화"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F4FA",
+      "label": "ti vi",
+      "meanings": [
+        "ti vi",
+        "tivi",
+        "truyền hình"
+      ],
+      "words": [
+        "텔레비전",
+        "티브이"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F4F7",
+      "label": "máy ảnh",
+      "meanings": [
+        "máy ảnh"
+      ],
+      "words": [
+        "카메라",
+        "사진기"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3A7",
+      "label": "tai nghe",
+      "meanings": [
+        "tai nghe"
+      ],
+      "words": [
+        "헤드폰",
+        "이어폰"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3B5",
+      "label": "âm nhạc",
+      "meanings": [
+        "nhạc",
+        "âm nhạc"
+      ],
+      "words": [
+        "음악"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3B8",
+      "label": "đàn ghi ta",
+      "meanings": [
+        "đàn ghi ta",
+        "đàn guitar"
+      ],
+      "words": [
+        "기타"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3B9",
+      "label": "đàn piano",
+      "meanings": [
+        "đàn piano",
+        "đàn dương cầm"
+      ],
+      "words": [
+        "피아노"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3BB",
+      "label": "đàn vi ô lông",
+      "meanings": [
+        "đàn vi ô lông",
+        "đàn vĩ cầm"
+      ],
+      "words": [
+        "바이올린"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F3A4",
+      "label": "hát",
+      "meanings": [
+        "hát",
+        "ca hát",
+        "micrô"
+      ],
+      "words": [
+        "노래하다",
+        "마이크"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F697",
+      "label": "ô tô",
+      "meanings": [
+        "ô tô",
+        "xe hơi",
+        "xe con"
+      ],
+      "words": [
+        "자동차",
+        "승용차"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F68C",
+      "label": "xe buýt",
+      "meanings": [
+        "xe buýt"
+      ],
+      "words": [
+        "버스"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F695",
+      "label": "taxi",
+      "meanings": [
+        "taxi",
+        "xe tắc xi",
+        "tắc xi"
+      ],
+      "words": [
+        "택시"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F6B2",
+      "label": "xe đạp",
+      "meanings": [
+        "xe đạp"
+      ],
+      "words": [
+        "자전거"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F3CD",
+      "label": "xe máy",
+      "meanings": [
+        "xe máy",
+        "mô tô"
+      ],
+      "words": [
+        "오토바이"
+      ],
+      "author": "Johanna Wellnitz"
+    },
+    {
+      "id": "1F686",
+      "label": "tàu hỏa",
+      "meanings": [
+        "tàu hỏa",
+        "xe lửa"
+      ],
+      "words": [
+        "기차"
+      ],
+      "author": "Nadja Grün"
+    },
+    {
+      "id": "1F687",
+      "label": "tàu điện ngầm",
+      "meanings": [
+        "tàu điện ngầm"
+      ],
+      "words": [
+        "지하철"
+      ],
+      "author": "Nadja Grün"
+    },
+    {
+      "id": "2708",
+      "label": "máy bay",
+      "meanings": [
+        "máy bay"
+      ],
+      "words": [
+        "비행기"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F6A2",
+      "label": "tàu thủy",
+      "meanings": [
+        "tàu thủy",
+        "tàu biển"
+      ],
+      "words": [
+        "배",
+        "선박"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F680",
+      "label": "tên lửa",
+      "meanings": [
+        "tên lửa"
+      ],
+      "words": [
+        "로켓"
+      ],
+      "author": "Kris Kowal"
+    },
+    {
+      "id": "1F6A6",
+      "label": "đèn giao thông",
+      "meanings": [
+        "đèn giao thông",
+        "đèn tín hiệu"
+      ],
+      "words": [
+        "신호등"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F68F",
+      "label": "trạm xe buýt",
+      "meanings": [
+        "trạm xe buýt",
+        "bến xe buýt"
+      ],
+      "words": [
+        "버스정류장",
+        "정류장"
+      ],
+      "author": "Ronja Bäurlen"
+    },
+    {
+      "id": "1F3AB",
+      "label": "vé",
+      "meanings": [
+        "vé"
+      ],
+      "words": [
+        "표",
+        "티켓"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "2600",
+      "label": "mặt trời",
+      "meanings": [
+        "mặt trời",
+        "nắng"
+      ],
+      "words": [
+        "해",
+        "태양",
+        "햇빛"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F315",
+      "label": "mặt trăng",
+      "meanings": [
+        "mặt trăng",
+        "trăng",
+        "trăng tròn"
+      ],
+      "words": [
+        "달",
+        "보름달"
+      ],
+      "author": "Lois Proksch"
+    },
+    {
+      "id": "2B50",
+      "label": "ngôi sao",
+      "meanings": [
+        "sao",
+        "ngôi sao"
+      ],
+      "words": [
+        "별"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "2601",
+      "label": "mây",
+      "meanings": [
+        "mây",
+        "đám mây"
+      ],
+      "words": [
+        "구름"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F327",
+      "label": "mưa",
+      "meanings": [
+        "mưa",
+        "trời mưa"
+      ],
+      "words": [
+        "비"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "2744",
+      "label": "tuyết",
+      "meanings": [
+        "tuyết",
+        "bông tuyết"
+      ],
+      "words": [
+        "눈",
+        "눈송이"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F32C",
+      "label": "gió",
+      "meanings": [
+        "gió"
+      ],
+      "words": [
+        "바람"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F308",
+      "label": "cầu vồng",
+      "meanings": [
+        "cầu vồng"
+      ],
+      "words": [
+        "무지개"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "2602",
+      "label": "ô dù",
+      "meanings": [
+        "ô",
+        "dù",
+        "ô dù"
+      ],
+      "words": [
+        "우산"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F321",
+      "label": "nhiệt kế",
+      "meanings": [
+        "nhiệt kế",
+        "nhiệt độ"
+      ],
+      "words": [
+        "온도계",
+        "온도"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "26F0",
+      "label": "núi",
+      "meanings": [
+        "núi",
+        "ngọn núi"
+      ],
+      "words": [
+        "산"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F30A",
+      "label": "biển",
+      "meanings": [
+        "biển",
+        "sóng",
+        "sóng biển"
+      ],
+      "words": [
+        "바다",
+        "파도"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F525",
+      "label": "lửa",
+      "meanings": [
+        "lửa",
+        "đám cháy"
+      ],
+      "words": [
+        "불",
+        "화재"
+      ],
+      "author": "Guemil Project"
+    },
+    {
+      "id": "1F332",
+      "label": "cây",
+      "meanings": [
+        "cây",
+        "cây xanh",
+        "cây thông"
+      ],
+      "words": [
+        "나무",
+        "소나무"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F333",
+      "label": "cây rụng lá",
+      "meanings": [
+        "cây rụng lá"
+      ],
+      "words": [
+        "낙엽수"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F339",
+      "label": "hoa hồng",
+      "meanings": [
+        "hoa hồng"
+      ],
+      "words": [
+        "장미"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F337",
+      "label": "hoa tulip",
+      "meanings": [
+        "hoa tulip"
+      ],
+      "words": [
+        "튤립"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F33B",
+      "label": "hoa hướng dương",
+      "meanings": [
+        "hoa hướng dương"
+      ],
+      "words": [
+        "해바라기"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F338",
+      "label": "hoa anh đào",
+      "meanings": [
+        "hoa anh đào"
+      ],
+      "words": [
+        "벚꽃"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "1F342",
+      "label": "lá rụng",
+      "meanings": [
+        "lá rụng"
+      ],
+      "words": [
+        "낙엽"
+      ],
+      "author": "Ricarda Krejci"
+    },
+    {
+      "id": "1F331",
+      "label": "mầm cây",
+      "meanings": [
+        "mầm",
+        "mầm cây"
+      ],
+      "words": [
+        "싹",
+        "새싹"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "26BD",
+      "label": "bóng đá",
+      "meanings": [
+        "bóng đá"
+      ],
+      "words": [
+        "축구",
+        "축구공"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3C0",
+      "label": "bóng rổ",
+      "meanings": [
+        "bóng rổ"
+      ],
+      "words": [
+        "농구",
+        "농구공"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3D0",
+      "label": "bóng chuyền",
+      "meanings": [
+        "bóng chuyền"
+      ],
+      "words": [
+        "배구"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3BE",
+      "label": "quần vợt",
+      "meanings": [
+        "quần vợt",
+        "tennis"
+      ],
+      "words": [
+        "테니스"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3F8",
+      "label": "cầu lông",
+      "meanings": [
+        "cầu lông"
+      ],
+      "words": [
+        "배드민턴"
+      ],
+      "author": "Sarah Mager"
+    },
+    {
+      "id": "26BE",
+      "label": "bóng chày",
+      "meanings": [
+        "bóng chày"
+      ],
+      "words": [
+        "야구"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3D3",
+      "label": "bóng bàn",
+      "meanings": [
+        "bóng bàn"
+      ],
+      "words": [
+        "탁구"
+      ],
+      "author": "Vanessa Boutzikoudi"
+    },
+    {
+      "id": "1F3CA",
+      "label": "bơi",
+      "meanings": [
+        "bơi",
+        "bơi lội"
+      ],
+      "words": [
+        "수영",
+        "수영하다"
+      ],
+      "author": "Johanna Wellnitz"
+    },
+    {
+      "id": "1F3C3",
+      "label": "chạy",
+      "meanings": [
+        "chạy",
+        "chạy bộ"
+      ],
+      "words": [
+        "달리다",
+        "달리기"
+      ],
+      "author": "Johanna Wellnitz"
+    },
+    {
+      "id": "1F6B6",
+      "label": "đi bộ",
+      "meanings": [
+        "đi bộ"
+      ],
+      "words": [
+        "걷다",
+        "산책"
+      ],
+      "author": "Johanna Wellnitz"
+    },
+    {
+      "id": "1F455",
+      "label": "áo phông",
+      "meanings": [
+        "áo phông",
+        "áo thun"
+      ],
+      "words": [
+        "티셔츠"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F456",
+      "label": "quần bò",
+      "meanings": [
+        "quần bò",
+        "quần jean"
+      ],
+      "words": [
+        "청바지"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F457",
+      "label": "váy",
+      "meanings": [
+        "váy",
+        "đầm"
+      ],
+      "words": [
+        "원피스",
+        "드레스"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F9E5",
+      "label": "áo khoác",
+      "meanings": [
+        "áo khoác",
+        "áo choàng"
+      ],
+      "words": [
+        "코트",
+        "외투"
+      ],
+      "author": "Daniel Quiros"
+    },
+    {
+      "id": "1F9E6",
+      "label": "tất",
+      "meanings": [
+        "tất",
+        "vớ"
+      ],
+      "words": [
+        "양말"
+      ],
+      "author": "Laura Schießer"
+    },
+    {
+      "id": "1F9E3",
+      "label": "khăn quàng",
+      "meanings": [
+        "khăn quàng",
+        "khăn choàng"
+      ],
+      "words": [
+        "목도리"
+      ],
+      "author": "Laura Schießer"
+    },
+    {
+      "id": "1F9E4",
+      "label": "găng tay",
+      "meanings": [
+        "găng tay"
+      ],
+      "words": [
+        "장갑"
+      ],
+      "author": "Laura Schießer"
+    },
+    {
+      "id": "1F9E2",
+      "label": "mũ",
+      "meanings": [
+        "mũ",
+        "nón",
+        "mũ lưỡi trai"
+      ],
+      "words": [
+        "모자"
+      ],
+      "author": "Jennifer Pätzold"
+    },
+    {
+      "id": "1F45F",
+      "label": "giày",
+      "meanings": [
+        "giày",
+        "giày thể thao"
+      ],
+      "words": [
+        "신발",
+        "운동화"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F45C",
+      "label": "túi xách",
+      "meanings": [
+        "túi xách"
+      ],
+      "words": [
+        "핸드백"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F453",
+      "label": "kính",
+      "meanings": [
+        "kính",
+        "kính mắt"
+      ],
+      "words": [
+        "안경"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F48D",
+      "label": "nhẫn",
+      "meanings": [
+        "nhẫn",
+        "chiếc nhẫn"
+      ],
+      "words": [
+        "반지"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "231A",
+      "label": "đồng hồ đeo tay",
+      "meanings": [
+        "đồng hồ đeo tay"
+      ],
+      "words": [
+        "손목시계"
+      ],
+      "author": "Rana Cakir"
+    },
+    {
+      "id": "23F0",
+      "label": "đồng hồ báo thức",
+      "meanings": [
+        "đồng hồ báo thức"
+      ],
+      "words": [
+        "자명종",
+        "알람"
+      ],
+      "author": "Rana Cakir"
+    },
+    {
+      "id": "1F511",
+      "label": "chìa khóa",
+      "meanings": [
+        "chìa khóa",
+        "chìa khoá"
+      ],
+      "words": [
+        "열쇠"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1F6AA",
+      "label": "cửa",
+      "meanings": [
+        "cửa",
+        "cánh cửa"
+      ],
+      "words": [
+        "문"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1FA9F",
+      "label": "cửa sổ",
+      "meanings": [
+        "cửa sổ"
+      ],
+      "words": [
+        "창문"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F6CF",
+      "label": "giường",
+      "meanings": [
+        "giường",
+        "giường ngủ"
+      ],
+      "words": [
+        "침대"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1FA91",
+      "label": "ghế",
+      "meanings": [
+        "ghế"
+      ],
+      "words": [
+        "의자"
+      ],
+      "author": "Sam Eckert"
+    },
+    {
+      "id": "1F6BD",
+      "label": "bồn cầu",
+      "meanings": [
+        "bồn cầu",
+        "nhà vệ sinh"
+      ],
+      "words": [
+        "변기",
+        "화장실"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1F6BF",
+      "label": "vòi hoa sen",
+      "meanings": [
+        "vòi hoa sen",
+        "tắm vòi sen"
+      ],
+      "words": [
+        "샤워"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1F6C1",
+      "label": "bồn tắm",
+      "meanings": [
+        "bồn tắm"
+      ],
+      "words": [
+        "욕조"
+      ],
+      "author": "Lisa Schulz"
+    },
+    {
+      "id": "1F9FC",
+      "label": "xà phòng",
+      "meanings": [
+        "xà phòng"
+      ],
+      "words": [
+        "비누"
+      ],
+      "author": "Tonia Reinhardt"
+    },
+    {
+      "id": "1FAA5",
+      "label": "bàn chải đánh răng",
+      "meanings": [
+        "bàn chải đánh răng"
+      ],
+      "words": [
+        "칫솔"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F9F9",
+      "label": "chổi",
+      "meanings": [
+        "chổi",
+        "cây chổi"
+      ],
+      "words": [
+        "빗자루"
+      ],
+      "author": "Tonia Reinhardt"
+    },
+    {
+      "id": "1FAA3",
+      "label": "xô",
+      "meanings": [
+        "xô",
+        "thùng nước"
+      ],
+      "words": [
+        "양동이"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F4A1",
+      "label": "bóng đèn",
+      "meanings": [
+        "bóng đèn",
+        "đèn điện"
+      ],
+      "words": [
+        "전구"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F56F",
+      "label": "nến",
+      "meanings": [
+        "nến",
+        "ngọn nến"
+      ],
+      "words": [
+        "양초"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "2702",
+      "label": "kéo",
+      "meanings": [
+        "kéo",
+        "cái kéo"
+      ],
+      "words": [
+        "가위"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "1F52A",
+      "label": "dao",
+      "meanings": [
+        "dao",
+        "dao bếp"
+      ],
+      "words": [
+        "칼"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F944",
+      "label": "thìa",
+      "meanings": [
+        "thìa",
+        "muỗng"
+      ],
+      "words": [
+        "숟가락"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F962",
+      "label": "đũa",
+      "meanings": [
+        "đũa"
+      ],
+      "words": [
+        "젓가락"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F48A",
+      "label": "thuốc",
+      "meanings": [
+        "thuốc",
+        "viên thuốc"
+      ],
+      "words": [
+        "약"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F489",
+      "label": "ống tiêm",
+      "meanings": [
+        "ống tiêm",
+        "tiêm"
+      ],
+      "words": [
+        "주사",
+        "주사기"
+      ],
+      "author": "Tonia Reinhardt"
+    },
+    {
+      "id": "1FA79",
+      "label": "băng cá nhân",
+      "meanings": [
+        "băng cá nhân",
+        "băng dán"
+      ],
+      "words": [
+        "반창고"
+      ],
+      "author": "Sam Eckert"
+    },
+    {
+      "id": "1FA7A",
+      "label": "ống nghe",
+      "meanings": [
+        "ống nghe y tế"
+      ],
+      "words": [
+        "청진기"
+      ],
+      "author": "Sam Eckert"
+    },
+    {
+      "id": "1F9B7",
+      "label": "răng",
+      "meanings": [
+        "răng",
+        "chiếc răng"
+      ],
+      "words": [
+        "이",
+        "치아"
+      ],
+      "author": "Laura Schießer"
+    },
+    {
+      "id": "1F442",
+      "label": "tai",
+      "meanings": [
+        "tai",
+        "lỗ tai"
+      ],
+      "words": [
+        "귀"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "1F441",
+      "label": "mắt",
+      "meanings": [
+        "mắt",
+        "con mắt"
+      ],
+      "words": [
+        "눈"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "1F443",
+      "label": "mũi",
+      "meanings": [
+        "mũi",
+        "lỗ mũi"
+      ],
+      "words": [
+        "코"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "1F444",
+      "label": "miệng",
+      "meanings": [
+        "miệng"
+      ],
+      "words": [
+        "입"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "1F445",
+      "label": "lưỡi",
+      "meanings": [
+        "lưỡi"
+      ],
+      "words": [
+        "혀"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "E319",
+      "label": "não",
+      "meanings": [
+        "não",
+        "bộ não"
+      ],
+      "words": [
+        "뇌"
+      ],
+      "author": "Fanny Jung"
+    },
+    {
+      "id": "1FAC0",
+      "label": "tim",
+      "meanings": [
+        "tim",
+        "trái tim"
+      ],
+      "words": [
+        "심장"
+      ],
+      "author": "Tonia Reinhardt"
+    },
+    {
+      "id": "1F9B4",
+      "label": "xương",
+      "meanings": [
+        "xương"
+      ],
+      "words": [
+        "뼈"
+      ],
+      "author": "Laura Schießer"
+    },
+    {
+      "id": "1F9B6",
+      "label": "bàn chân",
+      "meanings": [
+        "chân",
+        "bàn chân"
+      ],
+      "words": [
+        "발"
+      ],
+      "author": "Daniel Utz"
+    },
+    {
+      "id": "1F44F",
+      "label": "vỗ tay",
+      "meanings": [
+        "vỗ tay"
+      ],
+      "words": [
+        "박수"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "270D",
+      "label": "viết",
+      "meanings": [
+        "viết"
+      ],
+      "words": [
+        "쓰다"
+      ],
+      "author": "Julian Grüneberg"
+    },
+    {
+      "id": "1F60A",
+      "label": "vui vẻ",
+      "meanings": [
+        "vui",
+        "vui vẻ",
+        "hạnh phúc"
+      ],
+      "words": [
+        "기쁘다",
+        "행복하다"
+      ],
+      "author": "Emily Jäger"
+    },
+    {
+      "id": "1F622",
+      "label": "buồn",
+      "meanings": [
+        "buồn",
+        "khóc"
+      ],
+      "words": [
+        "슬프다",
+        "울다"
+      ],
+      "author": "Mariella Steeb"
+    },
+    {
+      "id": "1F620",
+      "label": "tức giận",
+      "meanings": [
+        "tức giận",
+        "giận dữ"
+      ],
+      "words": [
+        "화나다"
+      ],
+      "author": "Mariella Steeb"
+    },
+    {
+      "id": "1F634",
+      "label": "ngủ",
+      "meanings": [
+        "ngủ",
+        "buồn ngủ"
+      ],
+      "words": [
+        "자다",
+        "졸리다"
+      ],
+      "author": "Emily Jäger"
+    },
+    {
+      "id": "1F912",
+      "label": "ốm",
+      "meanings": [
+        "ốm",
+        "bị ốm",
+        "bệnh"
+      ],
+      "words": [
+        "아프다"
+      ],
+      "author": "Emily Jäger"
+    },
+    {
+      "id": "1F381",
+      "label": "quà",
+      "meanings": [
+        "quà",
+        "quà tặng"
+      ],
+      "words": [
+        "선물"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F388",
+      "label": "bóng bay",
+      "meanings": [
+        "bóng bay"
+      ],
+      "words": [
+        "풍선"
+      ],
+      "author": "Laura Humpfer"
+    },
+    {
+      "id": "1F4B0",
+      "label": "tiền",
+      "meanings": [
+        "tiền",
+        "tiền bạc"
+      ],
+      "words": [
+        "돈"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F4B3",
+      "label": "thẻ tín dụng",
+      "meanings": [
+        "thẻ tín dụng"
+      ],
+      "words": [
+        "신용카드"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F6D2",
+      "label": "mua sắm",
+      "meanings": [
+        "mua sắm",
+        "đi mua sắm"
+      ],
+      "words": [
+        "쇼핑"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F4C5",
+      "label": "lịch",
+      "meanings": [
+        "lịch",
+        "tờ lịch"
+      ],
+      "words": [
+        "달력"
+      ],
+      "author": "Sina Schulz"
+    },
+    {
+      "id": "2709",
+      "label": "phong bì",
+      "meanings": [
+        "phong bì",
+        "thư"
+      ],
+      "words": [
+        "봉투",
+        "편지"
+      ],
+      "author": "Marius Schnabel"
+    },
+    {
+      "id": "1F4F0",
+      "label": "báo",
+      "meanings": [
+        "báo",
+        "tờ báo",
+        "báo chí"
+      ],
+      "words": [
+        "신문"
+      ],
+      "author": "Jonas Roßner"
+    },
+    {
+      "id": "1F4E6",
+      "label": "bưu kiện",
+      "meanings": [
+        "bưu kiện",
+        "gói hàng"
+      ],
+      "words": [
+        "소포",
+        "택배"
+      ],
+      "author": "Liz Bravo"
+    },
+    {
+      "id": "1F341",
+      "label": "mùa thu",
+      "meanings": [
+        "mùa thu"
+      ],
+      "words": [
+        "가을"
+      ],
+      "author": "Hilda Kalyoncu"
+    },
+    {
+      "id": "2603",
+      "label": "người tuyết",
+      "meanings": [
+        "người tuyết"
+      ],
+      "words": [
+        "눈사람"
+      ],
+      "author": "Lois Proksch"
+    },
+    {
+      "id": "1F3D6",
+      "label": "bãi biển",
+      "meanings": [
+        "bãi biển",
+        "bờ biển"
+      ],
+      "words": [
+        "해변"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "26FA",
+      "label": "lều",
+      "meanings": [
+        "lều",
+        "cắm trại"
+      ],
+      "words": [
+        "텐트",
+        "캠핑"
+      ],
+      "author": "Martin Wehl"
+    },
+    {
+      "id": "1F30F",
+      "label": "trái đất",
+      "meanings": [
+        "trái đất",
+        "địa cầu"
+      ],
+      "words": [
+        "지구"
+      ],
+      "author": "Martin Wehl"
+    }
+  ]
+}

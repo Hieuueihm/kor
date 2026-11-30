@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Search, Volume2, Bookmark, LoaderCircle, ArrowUpRight, X } from 'lucide-react';
+import { getLocalCatalog } from './catalog-client.mjs';
+import { localWordMeanings } from '../shared/word-meanings.mjs';
 
-export default function QuickLookup({ lookup, words, onLookup, onClose, onListen, onSave }) {
+export default function QuickLookup({ lookup, words, onLookup, onClose, onListen, onSave, onOpenReference }) {
   const [input, setInput] = useState('');
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -12,14 +14,14 @@ export default function QuickLookup({ lookup, words, onLookup, onClose, onListen
     const revision = ++request.current;
     setInput(lookup?.term || ''); setResult(null); setError(''); setBusy(!!lookup);
     if (!lookup) return;
-    window.haru.lookupWord(lookup.term).then(value => { if (revision === request.current) setResult(value); })
+    getLocalCatalog().then(catalog => { const entries = localWordMeanings(lookup.term, catalog); if (revision === request.current) setResult({ word: lookup.term, entries, definitions: entries.map(entry => entry.meaning), source: 'NIKL · CC BY-SA 2.0 KR', sourceId: entries[0]?.sourceId, url: entries[0] ? `https://krdict.korean.go.kr/vie/dicSearch/SearchView?ParaWordNo=${entries[0].sourceId.slice(5)}` : '' }); })
       .catch(e => { if (revision === request.current) setError(e.message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, '')); })
       .finally(() => { if (revision === request.current) setBusy(false); });
     return () => { request.current++; };
   }, [lookup]);
   const openReference = async provider => {
     setError('');
-    try { await window.haru.openReference(provider, input.trim()); }
+    try { await (onOpenReference || window.haru.openReference)(provider, input.trim()); }
     catch (e) { setError(e.message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, '')); }
   };
   const saved = lookup ? words.filter(word => word.word.normalize('NFC') === lookup.term.normalize('NFC')) : [];
@@ -36,8 +38,8 @@ export default function QuickLookup({ lookup, words, onLookup, onClose, onListen
       {saved.map(word => <div className="lookup-saved-meaning" key={word.id}><span>Đã lưu</span><strong>{word.meaning}</strong></div>)}
       {busy && <p className="lookup-status"><LoaderCircle size={14} className="spin" />Đang tra nghĩa…</p>}
       {error && <p className="lookup-error" role="alert">{error}</p>}
-      {result && (result.definitions.length ? <ol className="lesson-lookup-definitions">{result.definitions.map((meaning, i) => <li key={i}><span>{meaning}</span><button className="text-button purple" onClick={() => onSave(result.word, meaning, `${result.source} · ${result.url}`)}><Bookmark size={14} />Lưu nghĩa này</button></li>)}</ol> : <p className="lookup-status">Chưa có nghĩa trong Wiktionary. Bấm Naver/Papago ở trên hoặc nhập dạng từ điển để tra tiếp.</p>)}
-      {result && <button className="text-button lookup-attribution" onClick={() => window.haru.openDictionary(result.word)}>Wiktionary tiếng Việt · CC BY-SA <ArrowUpRight size={11} /></button>}
+      {result && (result.definitions.length ? <ol className="lesson-lookup-definitions">{result.definitions.map((meaning, i) => <li key={i}><span>{meaning}</span><button className="text-button purple" onClick={() => onSave(result.word, meaning, result.entries?.[i]?.note || `${result.source} · ${result.url}`)}><Bookmark size={14} />Lưu nghĩa này</button></li>)}</ol> : <p className="lookup-status">Chưa có nghĩa trong bộ từ ngoại tuyến. Bấm Naver/Papago ở trên để tra và thêm từ vào sổ.</p>)}
+      {result?.sourceId && <button className="text-button lookup-attribution" onClick={() => window.haru.catalogSource(result.sourceId)}>NIKL ngoại tuyến · CC BY-SA 2.0 KR <ArrowUpRight size={11} /></button>}
     </div>}
   </section>;
 }

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, WebContentsView, ipcMain, dialog, safeStorage, shell, session } = require('electron');
+const { app, BrowserWindow, WebContentsView, ipcMain, dialog, safeStorage, shell, session, nativeImage, Menu } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const http = require('node:http');
@@ -6,6 +6,8 @@ const crypto = require('node:crypto');
 let window, origin, server, core;
 let writeQueue = Promise.resolve();
 let backups;
+let exampleTranslations;
+let referenceContract;
 app.setName('Haru');
 const storage = require('./storage.cjs').configureStorage(app);
 const primaryInstance = app.requestSingleInstanceLock();
@@ -55,7 +57,23 @@ async function settingsStatus() {
   const saved = await readJSON(settingsFile(), {});
   return { configured: !!saved.encryptedKey, region: saved.region || '', encryptionAvailable: safeStorage.isEncryptionAvailable() };
 }
+async function translateExampleWithMicrosoft(text) {
+  const saved = await readJSON(settingsFile(), {});
+  if (!saved.encryptedKey) return null;
+  const key = safeStorage.decryptString(Buffer.from(saved.encryptedKey, 'base64'));
+  let response;
+  try {
+    response = await fetch('https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=ko&to=vi', { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'Content-Type': 'application/json', 'Ocp-Apim-Subscription-Key': key, ...(saved.region ? { 'Ocp-Apim-Subscription-Region': saved.region } : {}) }, body: JSON.stringify([{ Text: text }]) });
+  } catch { throw new Error('Chưa kết nối được Microsoft Translator. Kiểm tra mạng rồi thử dịch lại.'); }
+  if (!response.ok) throw new Error('Microsoft Translator chưa dịch được câu này. Kiểm tra khóa, vùng hoặc hạn mức trong Cài đặt.');
+  const result = await response.json();
+  if (typeof result[0]?.translations?.[0]?.text !== 'string') throw new Error('Bản dịch Microsoft không hợp lệ.');
+  return result[0].translations[0].text;
+}
 function registerIPC() {
+  handle('example:translate', text => exampleTranslations.translate(text));
+  handle('review:image', () => require('./review-images.cjs')({ dialog, nativeImage, window }));
+  handle('review:image-credits', () => shell.openExternal('https://openmoji.org/'));
   handle('history:list', async () => { await writeQueue; return backups.list(); });
   handle('history:read', id => backups.read(id));
   handle('history:checkpoint', async () => { await writeQueue; return backups.checkpoint(true); });
@@ -73,12 +91,14 @@ function registerIPC() {
     const JSZip = require('jszip'); const zip = new JSZip();
     zip.file('HaruData/learning.json', JSON.stringify(state, null, 2));
     zip.file('HaruData/vocabulary.json', JSON.stringify(catalog));
+    zip.file('HaruData/example-translations.json', JSON.stringify(await exampleTranslations.snapshot()));
     zip.file('HaruData/LICENSE-SOURCE.txt', await fs.readFile(path.join(__dirname, '../data/LICENSE-SOURCE.txt')));
     for (const backup of await backups.list()) if (!backup.invalid) zip.file(`HaruData/backups/${backup.id}`, JSON.stringify(await backups.read(backup.id), null, 2));
     zip.file('HUONG-DAN-CHUYEN-MAY.txt', 'Giải nén gói này vào cùng thư mục với Haru-Windows.exe trên máy mới.\r\nThư mục HaruData phải nằm ngay cạnh tệp EXE. Mở Haru để dùng tiếp từ đã lưu, ví dụ và lịch ôn.\r\nKhông có khóa dịch hay bộ nhớ đệm trong gói này.\r\nCác thay đổi sau lần xuất cần được xuất lại hoặc chép lại cả thư mục HaruData.\r\n');
     await fs.writeFile(chosen.filePath, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 6 } })); return true;
   });
-  handle('reference:open', (provider, text) => require('./reference-browser.cjs').openReference(window, provider, text));
+  const openReference = require('./reference-browser.cjs')({ BrowserWindow, WebContentsView, Menu, ipcMain, contract: referenceContract });
+  handle('reference:open', (provider, text, context) => openReference(window, origin, provider, text, context));
   const openYoutubeSearch = require('./youtube-search.cjs')({ BrowserWindow, WebContentsView, ipcMain, core });
   handle('youtube:search', query => openYoutubeSearch(window, origin, query));
   handle('dictionary:lookup', input => require('./dictionary.cjs').lookupWord(input));
@@ -189,7 +209,9 @@ async function serveApp() {
 }
 if (primaryInstance) app.whenReady().then(async () => {
   core = await import('../shared/core.mjs');
+  referenceContract = await import('../shared/reference.mjs');
   backups = require('./backups.cjs')(storage.root, core.validateState);
+  exampleTranslations = require('./example-translations.cjs').createTranslations({ root: storage.root, write: atomicWrite, microsoft: translateExampleWithMicrosoft });
   origin = new URL(await serveApp()).origin;
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
   window = new BrowserWindow({ width: 1440, height: 960, minWidth: 1080, minHeight: 760, backgroundColor: '#f8f9fb', title: 'Haru · Học tiếng Hàn', icon: path.join(__dirname, '../assets/haru.ico'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false } });

@@ -28,7 +28,6 @@ try {
   await expect(page.getByText('Chính xác! 잘했어요!')).toBeVisible();
   await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
   await page.getByRole('button', { name: '공부해요', exact: true }).click();
-  await page.getByRole('button', { name: 'Thêm vào sổ', exact: true }).click();
   await page.getByRole('textbox', { name: 'Nghĩa tiếng Việt' }).fill('học');
   await page.getByRole('button', { name: 'Lưu từ mới' }).click();
   await page.evaluate(() => window.scrollTo(0, 0));

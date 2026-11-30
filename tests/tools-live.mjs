@@ -13,7 +13,8 @@ try {
   await expect(page.locator('.sidebar-note')).toHaveCount(0);
   await page.locator('nav').getByRole('button', { name: 'Tra từ', exact: true }).click();
   await page.getByRole('textbox', { name: 'Từ cần tra', exact: true }).fill('학교');
-  await page.getByRole('button', { name: 'Tra nghĩa', exact: true }).click();
+  await page.getByText('Nguồn tra bổ sung', { exact: true }).click();
+  await page.getByRole('button', { name: 'Tra thêm bằng Wiktionary', exact: true }).click();
   await expect(page.locator('.dictionary-result')).toContainText('Trường học', { timeout: 20000 });
   await page.getByRole('button', { name: 'Lưu từ', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Nghĩa tiếng Việt' })).toHaveValue('Trường học.');

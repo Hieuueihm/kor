@@ -1,0 +1,5 @@
+OpenMoji 16.0.0 — OpenMoji contributors
+https://openmoji.org/
+https://github.com/hfg-gmuend/openmoji/tree/16.0.0
+License: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Selected color SVG files are unmodified. Per-image author credits and Vietnamese/Korean matching: data/illustrations.json.

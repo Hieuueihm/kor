@@ -36,7 +36,7 @@ export default forwardRef(function YouTubePlayer({ videoId, title, onTime, onErr
     host.current.appendChild(mount);
     const sample = () => {
       if (!ready.current || disposed) return;
-      callbacks.current.onTime({ time: api.current.getCurrentTime(), state: api.current.getPlayerState() });
+      callbacks.current.onTime({ time: api.current.getCurrentTime(), state: api.current.getPlayerState(), rate: api.current.getPlaybackRate?.() || 1 });
     };
     loadAPI().then(YT => {
       if (disposed) return;
@@ -44,7 +44,7 @@ export default forwardRef(function YouTubePlayer({ videoId, title, onTime, onErr
         videoId, width: '100%', height: '100%',
         playerVars: { origin: location.origin, playsinline: 1, rel: 0 },
         events: {
-          onReady: event => { ready.current = true; host.current.dataset.ready = 'true'; event.target.getIframe().title = title; if (pendingSeek.current !== null) { event.target.seekTo(pendingSeek.current, true); event.target.playVideo(); pendingSeek.current = null; } sample(); timer = setInterval(sample, 100); },
+          onReady: event => { ready.current = true; host.current.dataset.ready = 'true'; event.target.getIframe().title = title; if (pendingSeek.current !== null) { event.target.seekTo(pendingSeek.current, true); event.target.playVideo(); pendingSeek.current = null; } sample(); timer = setInterval(sample, 25); },
           onStateChange: sample,
           onError: event => callbacks.current.onError(`YouTube không phát được video (${event.data}). Bạn có thể mở video trên YouTube hoặc chọn video khác.`)
         }

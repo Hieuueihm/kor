@@ -1,3 +1,4 @@
+import { stubExampleTranslations } from './stub-example-translations.mjs';
 import { _electron as electron, expect } from '@playwright/test';
 import executablePath from 'electron';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -20,6 +21,7 @@ const env = { ...process.env, HARU_TEST_DATA: folder }; delete env.ELECTRON_RUN_
 let app;
 const launch = async () => {
   app = await electron.launch({ executablePath: process.env.HARU_EXECUTABLE || executablePath, args: process.env.HARU_EXECUTABLE ? [] : ['.'], env });
+  await stubExampleTranslations(app);
   const page = await app.firstWindow(); await expect(page.getByRole('heading', { name: 'Học cùng video' })).toBeVisible();
   return page;
 };
@@ -118,8 +120,10 @@ try {
   await page.getByRole('textbox', { name: 'Phụ đề SRT' }).fill('1\n00:00:14,250 --> 00:00:17,750\n저는 매일 공부해요.');
   await page.getByRole('button', { name: 'Tạo bài học', exact: true }).click();
   await page.getByRole('textbox', { name: 'Tra từ ngay trong bài', exact: true }).fill('매일');
+  const referenceWindow = app.waitForEvent('window', { predicate: window => window.url().includes('/reference.html') });
   await page.locator('.lesson-lookup').getByRole('button', { name: 'Tra nghĩa', exact: true }).click();
-  await page.getByRole('button', { name: 'Lưu nghĩa này', exact: true }).click();
+  await (await referenceWindow).close();
+  await page.getByRole('button', { name: 'Lưu nghĩa này', exact: true }).first().click();
   await page.getByRole('button', { name: 'Lưu từ mới', exact: true }).click();
   await expect.poll(() => page.evaluate(async () => (await window.haru.load()).words[0].word)).toBe('매일');
   const savedVideoWord = await page.evaluate(async () => (await window.haru.load()).words[0]);

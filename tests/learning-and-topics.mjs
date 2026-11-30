@@ -1,3 +1,4 @@
+import { stubExampleTranslations } from './stub-example-translations.mjs';
 import { _electron as electron, expect } from '@playwright/test';
 import executablePath from 'electron';
 import { mkdtemp, mkdir } from 'node:fs/promises';
@@ -5,6 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 const env = { ...process.env, HARU_TEST_DATA: await mkdtemp(path.join(tmpdir(), 'haru-topics-')) }; delete env.ELECTRON_RUN_AS_NODE;
 const app = await electron.launch({ executablePath: process.env.HARU_EXECUTABLE || executablePath, args: process.env.HARU_EXECUTABLE ? [] : ['.'], env });
+await stubExampleTranslations(app);
 await mkdir('test-results', { recursive: true });
 try {
   const page = await app.firstWindow();
@@ -12,19 +14,23 @@ try {
   await expect(page.getByRole('heading', { name: 'Học cùng video' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Từ còn thiếu' }).fill('bài đang làm');
   await page.getByRole('textbox', { name: 'Tra từ ngay trong bài', exact: true }).fill('학교');
+  let referenceWindow = app.waitForEvent('window', { predicate: window => window.url().includes('/reference.html') });
   await page.locator('.lesson-lookup').getByRole('button', { name: 'Tra nghĩa', exact: true }).click();
-  await expect(page.locator('.lesson-lookup-results')).toContainText('Trường học.', { timeout: 20000 });
+  await (await referenceWindow).close();
+  await expect(page.locator('.lesson-lookup-results')).toContainText(/trường học/i, { timeout: 20000 });
   await expect(page.getByRole('heading', { name: 'Học cùng video' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Từ còn thiếu' })).toHaveValue('bài đang làm');
   await expect(page.locator('.lesson-lookup').getByRole('button', { name: 'Naver', exact: true })).toBeEnabled();
   await expect(page.locator('.lesson-lookup').getByRole('button', { name: 'Papago', exact: true })).toBeEnabled();
-  await page.getByRole('button', { name: 'Lưu nghĩa này', exact: true }).click();
-  await expect(page.getByRole('textbox', { name: 'Nghĩa tiếng Việt' })).toHaveValue('Trường học.');
+  await page.getByRole('button', { name: 'Lưu nghĩa này', exact: true }).first().click();
+  await expect(page.getByRole('textbox', { name: 'Nghĩa tiếng Việt' })).toHaveValue(/trường học/i);
   await page.getByRole('button', { name: 'Lưu từ mới' }).click();
   await page.getByRole('button', { name: 'Đóng kết quả tra từ', exact: true }).click();
   // The global search also stays on the learning page.
   await page.getByRole('textbox', { name: 'Tra nhanh từ tiếng Hàn', exact: true }).fill('친구');
+  referenceWindow = app.waitForEvent('window', { predicate: window => window.url().includes('/reference.html') });
   await page.locator('.quick-lookup').getByRole('button', { name: 'Tra từ', exact: true }).click();
+  await (await referenceWindow).close();
   await expect(page.locator('.lesson-lookup-word')).toContainText('친구');
   await expect(page.getByRole('textbox', { name: 'Từ còn thiếu' })).toHaveValue('bài đang làm');
   await page.getByRole('button', { name: 'Đóng kết quả tra từ', exact: true }).click();

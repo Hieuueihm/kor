@@ -22,7 +22,7 @@ async function exportXlsx(file, words) {
   ];
   words.forEach(word => {
     // Plain strings, including leading =/+/-, stay strings rather than spreadsheet formulas.
-    const row = sheet.addRow({ ...word, dueDate: new Date(word.due) });
+    const row = sheet.addRow({ ...word, dueDate: word.reviewPaused ? 'Đã bỏ ôn' : new Date(word.due) });
     row.height = Math.max(34, Math.min(160, Math.ceil(Math.max((word.meaning || '').length / 28, (word.context || '').length / 30, (word.note || '').length / 32)) * 17 + 10));
   });
   sheet.eachRow((row, index) => {

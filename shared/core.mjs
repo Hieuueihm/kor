@@ -1,3 +1,4 @@
+import { validateIllustration } from './illustrations.mjs';
 export const DAY = 86400000;
 // Last cue that has started; keep it selected through gaps until the next cue.
 export function segmentAtTime(segments, time) {
@@ -91,19 +92,42 @@ export function validateState(value) {
   if (value.lessons.length > 200 || value.words.length > 20000 || value.attempts.length > 100000) throw new Error('Tệp dữ liệu vượt giới hạn.');
   if (value.preferences && (typeof value.preferences.autoAdvance !== 'boolean' || typeof value.preferences.pauseForExercise !== 'boolean')) throw new Error('Tùy chọn phát không hợp lệ.');
   if (value.preferences?.reviewMode != null && !['cloze', 'flashcard'].includes(value.preferences.reviewMode)) throw new Error('Kiểu ôn tập không hợp lệ.');
+  if (value.preferences?.dictionaryProvider != null && !['naver', 'papago'].includes(value.preferences.dictionaryProvider)) throw new Error('Nguồn tra từ không hợp lệ.');
   for (const lesson of value.lessons) {
     if (typeof lesson.id !== 'string' || typeof lesson.title !== 'string' || !Array.isArray(lesson.segments) || lesson.segments.length > 2000 || (lesson.videoId && !/^[\w-]{11}$/.test(lesson.videoId))) throw new Error('Bài học không hợp lệ.');
     for (const segment of lesson.segments) if (typeof segment.text !== 'string' || segment.text.length > 10000 || !Number.isFinite(segment.offset) || segment.offset < 0 || !Number.isFinite(segment.duration) || segment.duration <= 0 || (segment.translation != null && typeof segment.translation !== 'string')) throw new Error('Phụ đề không hợp lệ.');
   }
   for (const word of value.words) {
+    validateIllustration(word.illustration);
     if (typeof word.id !== 'string' || typeof word.word !== 'string' || typeof word.meaning !== 'string' || !Number.isFinite(word.due) || !Number.isInteger(word.level) || word.level < 0 || word.level > 6) throw new Error('Từ vựng không hợp lệ.');
+    if (word.reviewPaused != null && typeof word.reviewPaused !== 'boolean') throw new Error('Trạng thái ôn từ không hợp lệ.');
     if (word.videoId != null && !/^[\w-]{11}$/.test(word.videoId)) throw new Error('Video của từ vựng không hợp lệ.');
     if (word.videoId && (!Number.isFinite(word.offset) || word.offset < 0 || !Number.isFinite(word.duration) || word.duration <= 0)) throw new Error('Mốc video của từ vựng không hợp lệ.');
     if (word.reviewStats && (!['total', 'failures', 'correctStreak'].every(key => Number.isInteger(word.reviewStats[key]) && word.reviewStats[key] >= 0) || word.reviewStats.failures > word.reviewStats.total || word.reviewStats.correctStreak > word.reviewStats.total || !Number.isFinite(word.reviewStats.lastAt) || typeof word.reviewStats.lastCorrect !== 'boolean')) throw new Error('Thống kê ôn từ không hợp lệ.');
   }
+  if (value.reviewDecks != null) {
+    if (!Array.isArray(value.reviewDecks) || value.reviewDecks.length > 200) throw new Error('Danh sách sổ từ không hợp lệ.');
+    const validWords = new Set(value.words.map(word => word.id));
+    const deckIds = new Set();
+    for (const deck of value.reviewDecks) {
+      if (!deck || typeof deck.id !== 'string' || !deck.id || deck.id.length > 200 || deckIds.has(deck.id) ||
+        typeof deck.name !== 'string' || !deck.name.trim() || deck.name.length > 80 || !Array.isArray(deck.wordIds) ||
+        deck.wordIds.length > validWords.size || new Set(deck.wordIds).size !== deck.wordIds.length ||
+        deck.wordIds.some(id => !validWords.has(id))) throw new Error('Sổ từ flashcard không hợp lệ.');
+      deckIds.add(deck.id);
+    }
+  }
   if (value.studyProgress) {
     if (typeof value.studyProgress !== 'object' || Array.isArray(value.studyProgress) || Object.keys(value.studyProgress).length > 5000) throw new Error('Tiến độ lộ trình không hợp lệ.');
     for (const item of Object.values(value.studyProgress)) if (!item || !['study', 'quiz', 'done'].includes(item.phase) || !Number.isInteger(item.index) || item.index < 0 || item.index > 15 || !Array.isArray(item.results) || item.results.length > 15 || item.results.some(result => typeof result !== 'boolean') || !Number.isFinite(item.updatedAt) || !Array.isArray(item.entryIds) || item.entryIds.length > 15 || item.entryIds.some(id => typeof id !== 'string')) throw new Error('Chặng học không hợp lệ.');
+  }
+  if (value.sentenceProgress != null) {
+    if (typeof value.sentenceProgress !== 'object' || Array.isArray(value.sentenceProgress) || Object.keys(value.sentenceProgress).length > 100000) throw new Error('Đáp án đã lưu không hợp lệ.');
+    for (const [key, record] of Object.entries(value.sentenceProgress)) {
+      let parts; try { parts = JSON.parse(key); } catch { throw new Error('Mã câu đã lưu không hợp lệ.'); }
+      if (!Array.isArray(parts) || parts.length !== 3 || typeof parts[0] !== 'string' || !Number.isInteger(parts[1]) || parts[1] < 0 || parts[1] >= 2000 || !['normal', 'hard'].includes(parts[2])) throw new Error('Mã câu đã lưu không hợp lệ.');
+      if (!record || typeof record.text !== 'string' || record.text.length > 10000 || !Number.isFinite(record.at) || !record.answers || typeof record.answers !== 'object' || Array.isArray(record.answers) || Object.keys(record.answers).length > 2000 || Object.entries(record.answers).some(([index, answer]) => !/^\d{1,4}$/.test(index) || typeof answer !== 'string' || answer.length > 10000) || (record.result != null && (typeof record.result.correct !== 'boolean' || (record.result.revealed != null && typeof record.result.revealed !== 'boolean')))) throw new Error('Nội dung đáp án đã lưu không hợp lệ.');
+    }
   }
   for (const attempt of value.attempts) if (typeof attempt.lessonId !== 'string' || !Number.isInteger(attempt.index) || attempt.index < 0 || typeof attempt.correct !== 'boolean' || !Number.isFinite(attempt.at)) throw new Error('Tiến độ không hợp lệ.');
   return value;

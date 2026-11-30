@@ -21,7 +21,6 @@ try {
   // Opening a known word must not leak the missing answer in its context preview.
   await page.getByRole('button', { name: 'Lưu từ 만나서', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Học cùng video' })).toBeVisible();
-  await page.getByRole('button', { name: 'Thêm vào sổ', exact: true }).click();
   await expect(page.locator('.context-preview')).not.toContainText(hidden);
   await expect(page.locator('.context-preview')).toContainText('______');
   await page.getByRole('button', { name: 'Hủy', exact: true }).click();
@@ -32,13 +31,14 @@ try {
   await page.getByRole('button', { name: 'Xem đáp án', exact: true }).click();
   await expect(page.getByRole('button', { name: `Lưu từ ${hidden}`, exact: true })).toBeVisible();
   await page.getByRole('button', { name: `Lưu từ ${hidden}`, exact: true }).click();
-  await page.getByRole('button', { name: 'Thêm vào sổ', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Từ hoặc cụm từ tiếng Hàn' })).toHaveValue(hidden);
   await page.getByRole('textbox', { name: 'Nghĩa tiếng Việt' }).fill('Xin chào');
   await page.getByRole('button', { name: 'Lưu từ mới' }).click();
-  // Revisiting the cue starts a new exercise; even the saved list must mask the target.
+  // Revisiting keeps its outcome; only an explicit retry hides the answer again.
   await page.getByRole('button', { name: 'Câu tiếp theo', exact: true }).click();
   await page.getByRole('button', { name: 'Câu trước', exact: true }).click();
+  await expect(page.getByRole('button', { name: `Lưu từ ${hidden}`, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Làm lại câu', exact: true }).click();
   await assertHidden();
   await expect(page.locator('.vocab-card')).not.toContainText(hidden);
   await page.getByRole('textbox', { name: 'Từ còn thiếu' }).fill(hidden);
@@ -46,7 +46,9 @@ try {
   await expect(page.getByRole('button', { name: `Lưu từ ${hidden}`, exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Câu tiếp theo', exact: true }).click();
   await page.getByRole('button', { name: 'Câu trước', exact: true }).click();
+  await expect(page.getByRole('button', { name: `Lưu từ ${hidden}`, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Làm lại câu', exact: true }).click();
   await assertHidden();
   await page.screenshot({ path: 'test-results/haru-hidden-answers.png', fullPage: true });
-  console.log('PASS: no answer leaks in chips, sentence, context dialog or saved words; reveal/correct enables inline word saving; revisiting masks again.');
+  console.log('PASS: no answer leaks in chips, sentence, context dialog or saved words; reveal/correct enables inline word saving; revisiting preserves outcomes; explicit retry masks again.');
 } finally { await app.close(); }
