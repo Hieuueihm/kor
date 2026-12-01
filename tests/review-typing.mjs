@@ -32,6 +32,14 @@ try {
   await input.press('Enter');
   await expect(page.getByRole('alert')).toContainText('Nhập từ tiếng Hàn');
   expect((await page.evaluate(() => window.haru.load())).words[0].level).toBe(2);
+  await page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true }).click();
+  await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý phụ âm đầu ㅂ');
+  await expect(page.locator('.review-container')).not.toContainText('밥');
+  await expect(input).toHaveValue('');
+  expect((await page.evaluate(() => window.haru.load())).words[0]).toEqual(state.words[0]);
+  await page.getByRole('button', { name: 'Lật thẻ', exact: true }).click();
+  await page.getByRole('button', { name: 'Việt → Hàn', exact: true }).click();
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await input.fill('  밥.  ');
   await input.press('Enter');
   await expect(page.locator('.answer-feedback')).toContainText('Chính xác');
@@ -41,6 +49,7 @@ try {
   expect(first.due - first.reviewedAt).toBe(7 * DAY);
   await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
   await expect(input).toHaveValue('');
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await expect(page.locator('.cloze-card h2')).toHaveText('nước');
   await input.fill('밥');
   await page.getByRole('button', { name: 'Kiểm tra từ', exact: true }).click();
@@ -50,6 +59,10 @@ try {
   const wrong = (await page.evaluate(() => window.haru.load())).words[1];
   expect(wrong.due - wrong.reviewedAt).toBe(10 * 60000);
   await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
+  await page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true }).click();
+  await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý chữ đầu 커…');
+  await expect(page.locator('.review-container')).not.toContainText('커피');
+  await expect(page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Xem đáp án', exact: true }).click();
   await expect(page.locator('.answer-feedback')).toContainText('커피');
   await expect(page.getByText('Đã lưu trên máy', { exact: true })).toBeVisible();
@@ -57,5 +70,5 @@ try {
   page = await launch();
   await expect(page.getByRole('button', { name: 'Việt → Hàn', exact: true })).toHaveAttribute('aria-pressed','true');
   expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('typing');
-  console.log('PASS: Vietnamese-to-Korean typed answers, no answer leak, empty/correct/wrong/reveal handling, SRS and preference persistence.');
+  console.log('PASS: first-letter hint on demand, single-syllable initial only, reset between cards/modes, no SRS mutation on hint, grading and persistence.');
 } finally { if (app) await app.close(); }

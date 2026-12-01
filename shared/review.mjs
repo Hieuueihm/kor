@@ -65,3 +65,10 @@ export function preserveWordVideos(state) {
     return clip ? { ...word, videoId: clip.videoId, duration: clip.end - clip.start } : word;
   }) };
 }
+export function firstKoreanHint(word) {
+  const syllables = String(word || '').normalize('NFC').match(/[가-힣]/gu) || [];
+  if (!syllables.length) return '';
+  // A single syllable would reveal the entire word. Show its initial instead.
+  if (syllables.length === 1) return [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'][Math.floor((syllables[0].codePointAt(0) - 0xAC00) / 588)];
+  return syllables[0] + '…';
+}

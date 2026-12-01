@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, CheckCircle2, CircleHelp, Layers, List, RotateCcw, Search, Volume2, Youtube } from 'lucide-react';
 import { correctAnswer, normalize } from '../shared/core.mjs';
-import { reviewExercise, wordClip } from '../shared/review.mjs';
+import { reviewExercise, wordClip, firstKoreanHint } from '../shared/review.mjs';
 const ReviewIllustration = lazy(() => import('./ReviewIllustration.jsx'));
 import InlineKorean from './InlineKorean.jsx';
 import ExampleTranslation from './ExampleTranslation.jsx';
@@ -135,12 +135,14 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [message, setMessage] = useState('');
+  const [hintVisible, setHintVisible] = useState(false);
   const [showList, setShowList] = useState(false);
   const committed = useRef(false);
   const firstInput = useRef();
   const question = useMemo(() => card ? reviewExercise(card) : null, [card]);
   const cloze = mode === 'cloze' && !!question;
   const typing = mode === 'typing';
+  const hint = typing && card ? firstKoreanHint(card.word) : '';
   const clip = card && wordClip(card, lessons);
   const exampleText = cloze ? question.text : card?.context || '';
   const current = words.find(word => word.id === card?.id) || card;
@@ -166,11 +168,13 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   };
   const switchCard = nextCard => {
     setCard(nextCard || null);
+    setHintVisible(false);
     setAnswers({}); setResult(null); setFlipped(false); setMessage(''); committed.current = false;
   };
   const next = () => switchCard(due.find(word => word.id !== card.id));
   const changeMode = value => {
     onMode(value);
+    setHintVisible(false);
     setFlipped(false); setAnswers({}); setMessage('');
   };
   const pauseWords = (ids, paused) => {
@@ -203,7 +207,8 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
               autoComplete="off" spellCheck={false} placeholder="Nhập từ tiếng Hàn…" />
           </label> : <div className="review-sentence" lang="ko">{result ? <InlineKorean key={`answered-${card.id}`} text={question.text} /> : question.parts.map((part, index) => <React.Fragment key={index}><InlineKorean text={part} />{index < question.blanks.length && <input ref={index === 0 ? firstInput : undefined} aria-label={`Từ cần ôn ${index + 1}`} value={answers[index] || ''} onChange={event => { setAnswers(previous => ({ ...previous, [index]: event.target.value })); setMessage(''); }} autoComplete="off" spellCheck={false} placeholder="······" className="blank-input" />}</React.Fragment>)}</div>}
           {message && <p className="lookup-error" role="alert">{message}</p>}
-          {!result && <div className="exercise-actions"><button className="primary" type="submit"><Check size={17} />Kiểm tra từ</button><button className="text-button" type="button" onClick={() => commit(false)}>Xem đáp án</button></div>}
+          {typing && !result && hintVisible && <p className="review-letter-hint" role="status">Gợi ý{hint.endsWith('…') ? ' chữ đầu' : ' phụ âm đầu'} <strong lang="ko">{hint}</strong></p>}
+          {!result && <div className="exercise-actions"><button className="primary" type="submit"><Check size={17} />Kiểm tra từ</button>{typing && hint && <button className="secondary" type="button" disabled={hintVisible} onClick={() => { setHintVisible(true); firstInput.current?.focus(); }}>Gợi ý chữ đầu</button>}<button className="text-button" type="button" onClick={() => commit(false)}>Xem đáp án</button></div>}
         </form>
         {result && <div className={`answer-feedback ${result.remembered ? 'success' : 'incorrect'}`} role="status">{result.remembered ? <CheckCircle2 size={19} /> : <CircleHelp size={19} />}<div><strong>{result.remembered ? 'Chính xác! Đã giãn lịch ôn.' : typing && answers[0]?.trim() ? 'Chưa đúng. Ôn lại sau 10 phút.' : 'Đã lưu để ôn lại sau 10 phút.'}</strong><span lang="ko">{card.word}{!result.remembered && Object.values(answers).some(Boolean) ? ` · Bạn đã điền: ${Object.values(answers).join(' / ')}` : ''}</span></div></div>}
         {typing && result && card.context && <p className="review-context-translation" lang="ko"><InlineKorean text={card.context} /></p>}
