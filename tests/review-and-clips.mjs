@@ -77,7 +77,9 @@ try {
   await expect.poll(() => page.evaluate(async () => (await window.haru.load()).words[0].level)).toBe(3);
   const correct = await page.evaluate(async () => (await window.haru.load()).words[0]);
   expect(correct.due).toBeGreaterThanOrEqual(beforeCorrect + 7 * DAY); expect(correct.due).toBeLessThan(Date.now() + 7 * DAY + 1000);
-  await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Từ tiếp theo', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('textbox', { name: 'Từ cần ôn 1', exact: true })).toBeFocused();
   await expect(sentence).not.toContainText('밥');
   await expect(page.getByRole('textbox', { name: /Từ cần ôn/ })).toHaveCount(2);
   await mkdir('test-results', { recursive: true }); await page.screenshot({ path: 'test-results/haru-context-review.png', fullPage: false });

@@ -47,8 +47,13 @@ try {
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[0].level).toBe(3);
   const first = (await page.evaluate(() => window.haru.load())).words[0];
   expect(first.due - first.reviewedAt).toBe(7 * DAY);
-  await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
+  const nextButton = page.getByRole('button', { name: /Từ tiếp theo/ });
+  await expect(nextButton).toBeFocused();
+  await nextButton.dispatchEvent('keydown', { key: 'Enter', repeat: true, bubbles: true });
+  await expect(page.locator('.cloze-card h2')).toHaveText('cơm');
+  await page.keyboard.press('Enter');
   await expect(input).toHaveValue('');
+  await expect(input).toBeFocused();
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await expect(page.locator('.cloze-card h2')).toHaveText('nước');
   await input.fill('밥');
@@ -58,6 +63,8 @@ try {
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[1].level).toBe(0);
   const wrong = (await page.evaluate(() => window.haru.load())).words[1];
   expect(wrong.due - wrong.reviewedAt).toBe(10 * 60000);
+  await input.press('Enter');
+  await expect(page.locator('.cloze-card h2')).toHaveText('nước');
   await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
   await page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true }).click();
   await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý chữ đầu 커…');
@@ -70,5 +77,5 @@ try {
   page = await launch();
   await expect(page.getByRole('button', { name: 'Việt → Hàn', exact: true })).toHaveAttribute('aria-pressed','true');
   expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('typing');
-  console.log('PASS: first-letter hint on demand, single-syllable initial only, reset between cards/modes, no SRS mutation on hint, grading and persistence.');
+  console.log('PASS: Enter grades, second Enter advances a correct card, held Enter and wrong answers stay put, hint and SRS persistence.');
 } finally { if (app) await app.close(); }

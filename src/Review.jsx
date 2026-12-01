@@ -139,6 +139,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const [showList, setShowList] = useState(false);
   const committed = useRef(false);
   const firstInput = useRef();
+  const nextButton = useRef();
   const question = useMemo(() => card ? reviewExercise(card) : null, [card]);
   const cloze = mode === 'cloze' && !!question;
   const typing = mode === 'typing';
@@ -149,6 +150,9 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const exampleTranslation = exampleText === current?.context ? current?.contextTranslation : current?.examples?.find(example => example.text === exampleText)?.translation;
   useEffect(() => { if (!card && due.length) setCard(due[0]); }, [card, due]);
   useEffect(() => { if (!showList) firstInput.current?.focus(); }, [card?.id, mode, showList]);
+  useEffect(() => {
+    if (!showList && result?.remembered && (typing || cloze)) nextButton.current?.focus();
+  }, [result?.remembered, showList, typing, cloze]);
   const commit = remembered => {
     if (committed.current || !card) return;
     committed.current = true;
@@ -157,6 +161,10 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   };
   const check = event => {
     event.preventDefault();
+    if (result) {
+      if (result.remembered) next();
+      return;
+    }
     if (typing) {
       if (!answers[0]?.trim()) { setMessage('Nhập từ tiếng Hàn trước khi kiểm tra nhé.'); return; }
       setMessage('');
@@ -199,11 +207,12 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
     </div>
     {card ? <>
       {cloze || typing ? <section className="cloze-card panel"><div className="eyebrow">{typing ? 'NHÌN NGHĨA VIỆT · NHỚ TỪ HÀN' : 'NHỚ TỪ QUA NGỮ CẢNH'}</div><h2>{card.meaning}</h2><p className="field-help">{typing ? 'Nhập từ hoặc cụm từ tiếng Hàn đã lưu.' : 'Điền đúng dạng từ trong câu, gồm cả trợ từ hoặc đuôi chia nếu có.'}</p>
-        <form onSubmit={check}>
+        <form onSubmit={check} onKeyDown={event => {
+          if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) event.preventDefault();
+        }}>
           {typing ? <label className="review-korean-answer">Đáp án tiếng Hàn
             <input ref={firstInput} lang="ko" value={answers[0] || ''} readOnly={!!result} maxLength={200}
               onChange={event => { setAnswers({ 0: event.target.value }); setMessage(''); }}
-              onKeyDown={event => { if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) event.preventDefault(); }}
               autoComplete="off" spellCheck={false} placeholder="Nhập từ tiếng Hàn…" />
           </label> : <div className="review-sentence" lang="ko">{result ? <InlineKorean key={`answered-${card.id}`} text={question.text} /> : question.parts.map((part, index) => <React.Fragment key={index}><InlineKorean text={part} />{index < question.blanks.length && <input ref={index === 0 ? firstInput : undefined} aria-label={`Từ cần ôn ${index + 1}`} value={answers[index] || ''} onChange={event => { setAnswers(previous => ({ ...previous, [index]: event.target.value })); setMessage(''); }} autoComplete="off" spellCheck={false} placeholder="······" className="blank-input" />}</React.Fragment>)}</div>}
           {message && <p className="lookup-error" role="alert">{message}</p>}
@@ -220,7 +229,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
       {result && exampleText && <ExampleTranslation key={`translation-${card.id}`} immediate text={exampleText} provided={exampleTranslation} source={current?.contextTranslationSource} onTranslated={value => onExampleTranslation?.(card.id, exampleText, value)} />}
       {result?.remembered && <Suspense fallback={<p className="field-help">Đang mở hình minh họa…</p>}><ReviewIllustration key={card.id} word={words.find(word => word.id === card.id) || card} onChange={onIllustration} /></Suspense>}
       <div className="review-media">{clip && <button className="secondary" onClick={() => onClip(clip, !result && (cloze || typing))}><Youtube size={17} />Nghe trong video</button>}{(!(cloze || typing) || result) && <button className="text-button audio-button" onClick={() => onListen(card.word)}><Volume2 size={18} />Nghe phát âm</button>}</div>
-      {result ? <div className="review-next"><p>{result.remembered ? `Lần ôn tiếp theo sau ${[1, 3, 7, 14, 30, 60, 60][card.level]} ngày.` : 'Từ này sẽ xuất hiện lại sau 10 phút.'}</p><button className="primary" onClick={next}>Từ tiếp theo <ArrowRight size={17} /></button></div> : !cloze && !typing && !flipped && <p className="review-hint">Thử nhớ nghĩa trước khi lật thẻ nhé.</p>}
+      {result ? <div className="review-next"><p>{result.remembered ? `Lần ôn tiếp theo sau ${[1, 3, 7, 14, 30, 60, 60][card.level]} ngày.` : 'Từ này sẽ xuất hiện lại sau 10 phút.'}</p><button ref={nextButton} className="primary" onClick={next} onKeyDown={event => { if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault(); }}>Từ tiếp theo <ArrowRight size={17} />{result.remembered && (typing || cloze) && <kbd aria-hidden="true">Enter</kbd>}</button></div> : !cloze && !typing && !flipped && <p className="review-hint">Thử nhớ nghĩa trước khi lật thẻ nhé.</p>}
     </> : <section className="empty-state"><div className="empty-icon"><CheckCircle2 size={32} /></div>
       <h2>{scheduled.length ? 'Hôm nay bạn đã làm rất tốt.' : words.length ? 'Không có từ nào trong lịch ôn' : onRemoveFromDeck ? 'Sổ này chưa có từ' : 'Thêm từ mới để bắt đầu ôn tập'}</h2>
       <p>{scheduled.length ? `Bạn đã ôn ${reviewed} từ trong phiên. Lần ôn tới: ${new Date(nextDue).toLocaleString('vi-VN')}.` : words.length ? 'Mở Danh sách từ để đưa từ đã bỏ ôn trở lại.' : onRemoveFromDeck ? 'Bấm Thêm từ đã lưu để chọn từ cho sổ này.' : 'Những từ bạn lưu trong sổ sẽ trở thành thẻ ôn tập ở đây.'}</p>
