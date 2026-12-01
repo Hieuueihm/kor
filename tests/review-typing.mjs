@@ -32,14 +32,24 @@ try {
   await input.press('Enter');
   await expect(page.getByRole('alert')).toContainText('Nhập từ tiếng Hàn');
   expect((await page.evaluate(() => window.haru.load())).words[0].level).toBe(2);
-  await page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true }).click();
+  await input.fill('nháp');
+  await input.dispatchEvent('keydown', { key: 'h', code: 'KeyH', ctrlKey: true, isComposing: true, bubbles: true });
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
+  await input.press('Control+h');
   await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý phụ âm đầu ㅂ');
   await expect(page.locator('.review-container')).not.toContainText('밥');
-  await expect(input).toHaveValue('');
+  await expect(input).toHaveValue('nháp');
+  await expect(input).toBeFocused();
   expect((await page.evaluate(() => window.haru.load())).words[0]).toEqual(state.words[0]);
   await page.getByRole('button', { name: 'Lật thẻ', exact: true }).click();
+  await page.getByRole('button', { name: 'Lật thẻ', exact: true }).press('Control+h');
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await page.getByRole('button', { name: 'Việt → Hàn', exact: true }).click();
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Danh sách từ', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Tìm từ trong danh sách ôn tập', exact: true }).press('Control+h');
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Quay lại ôn thẻ', exact: true }).click();
   await input.fill('  밥.  ');
   await input.press('Enter');
   await expect(page.locator('.answer-feedback')).toContainText('Chính xác');
@@ -48,6 +58,9 @@ try {
   const first = (await page.evaluate(() => window.haru.load())).words[0];
   expect(first.due - first.reviewedAt).toBe(7 * DAY);
   const nextButton = page.getByRole('button', { name: /Từ tiếp theo/ });
+  await expect(nextButton).toBeFocused();
+  await page.keyboard.press('Control+h');
+  await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await expect(nextButton).toBeFocused();
   await nextButton.dispatchEvent('keydown', { key: 'Enter', repeat: true, bubbles: true });
   await expect(page.locator('.cloze-card h2')).toHaveText('cơm');
@@ -82,5 +95,5 @@ try {
   page = await launch();
   await expect(page.getByRole('button', { name: 'Việt → Hàn', exact: true })).toHaveAttribute('aria-pressed','true');
   expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('typing');
-  console.log('PASS: Enter advances after correct, wrong and revealed answers; next input focus, final card, repeat guard, hint and SRS persistence.');
+  console.log('PASS: Ctrl+H reveals hint and preserves draft/focus; ignored during IME, lists, other modes and grading; Enter and SRS unchanged.');
 } finally { if (app) await app.close(); }

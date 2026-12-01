@@ -54,6 +54,7 @@ section.flashcard{display:flex;align-items:stretch;text-align:center}section.fla
 .review-letter-hint{display:flex;align-items:center;gap:12px;margin:12px 0 20px;color:var(--muted);font-size:13px}
 .review-letter-hint strong{font-size:24px;color:var(--purple)}
 .review-next kbd{font-family:inherit;font-size:10px;font-weight:400;padding:3px 5px;border:1px solid #ffffff70;border-radius:4px}
+.exercise-actions kbd{font-family:inherit;font-size:10px;font-weight:400;padding:3px 5px;border:1px solid var(--line);border-radius:4px}
 .cloze-card .exercise-actions{flex-wrap:wrap}
 .review-modes{flex-wrap:wrap}
 .review-deck-bar{max-width:740px;margin:24px auto 0;padding:16px 20px}
