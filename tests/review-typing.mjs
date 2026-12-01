@@ -63,19 +63,24 @@ try {
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[1].level).toBe(0);
   const wrong = (await page.evaluate(() => window.haru.load())).words[1];
   expect(wrong.due - wrong.reviewedAt).toBe(10 * 60000);
-  await input.press('Enter');
-  await expect(page.locator('.cloze-card h2')).toHaveText('nước');
-  await page.getByRole('button', { name: 'Từ tiếp theo', exact: true }).click();
+  await expect(nextButton).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.cloze-card h2')).toHaveText('cà phê');
+  await expect(input).toBeFocused();
   await page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true }).click();
   await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý chữ đầu 커…');
   await expect(page.locator('.review-container')).not.toContainText('커피');
   await expect(page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Xem đáp án', exact: true }).click();
   await expect(page.locator('.answer-feedback')).toContainText('커피');
+  await expect(nextButton).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.review-korean-answer')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Hôm nay bạn đã làm rất tốt.' })).toBeVisible();
   await expect(page.getByText('Đã lưu trên máy', { exact: true })).toBeVisible();
   await app.close(); app = null;
   page = await launch();
   await expect(page.getByRole('button', { name: 'Việt → Hàn', exact: true })).toHaveAttribute('aria-pressed','true');
   expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('typing');
-  console.log('PASS: Enter grades, second Enter advances a correct card, held Enter and wrong answers stay put, hint and SRS persistence.');
+  console.log('PASS: Enter advances after correct, wrong and revealed answers; next input focus, final card, repeat guard, hint and SRS persistence.');
 } finally { if (app) await app.close(); }

@@ -151,8 +151,8 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   useEffect(() => { if (!card && due.length) setCard(due[0]); }, [card, due]);
   useEffect(() => { if (!showList) firstInput.current?.focus(); }, [card?.id, mode, showList]);
   useEffect(() => {
-    if (!showList && result?.remembered && (typing || cloze)) nextButton.current?.focus();
-  }, [result?.remembered, showList, typing, cloze]);
+    if (!showList && result) nextButton.current?.focus();
+  }, [result, showList]);
   const commit = remembered => {
     if (committed.current || !card) return;
     committed.current = true;
@@ -162,7 +162,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const check = event => {
     event.preventDefault();
     if (result) {
-      if (result.remembered) next();
+      next();
       return;
     }
     if (typing) {
@@ -229,7 +229,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
       {result && exampleText && <ExampleTranslation key={`translation-${card.id}`} immediate text={exampleText} provided={exampleTranslation} source={current?.contextTranslationSource} onTranslated={value => onExampleTranslation?.(card.id, exampleText, value)} />}
       {result?.remembered && <Suspense fallback={<p className="field-help">Đang mở hình minh họa…</p>}><ReviewIllustration key={card.id} word={words.find(word => word.id === card.id) || card} onChange={onIllustration} /></Suspense>}
       <div className="review-media">{clip && <button className="secondary" onClick={() => onClip(clip, !result && (cloze || typing))}><Youtube size={17} />Nghe trong video</button>}{(!(cloze || typing) || result) && <button className="text-button audio-button" onClick={() => onListen(card.word)}><Volume2 size={18} />Nghe phát âm</button>}</div>
-      {result ? <div className="review-next"><p>{result.remembered ? `Lần ôn tiếp theo sau ${[1, 3, 7, 14, 30, 60, 60][card.level]} ngày.` : 'Từ này sẽ xuất hiện lại sau 10 phút.'}</p><button ref={nextButton} className="primary" onClick={next} onKeyDown={event => { if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault(); }}>Từ tiếp theo <ArrowRight size={17} />{result.remembered && (typing || cloze) && <kbd aria-hidden="true">Enter</kbd>}</button></div> : !cloze && !typing && !flipped && <p className="review-hint">Thử nhớ nghĩa trước khi lật thẻ nhé.</p>}
+      {result ? <div className="review-next"><p>{result.remembered ? `Lần ôn tiếp theo sau ${[1, 3, 7, 14, 30, 60, 60][card.level]} ngày.` : 'Từ này sẽ xuất hiện lại sau 10 phút.'}</p><button ref={nextButton} className="primary" onClick={next} onKeyDown={event => { if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault(); }}>Từ tiếp theo <ArrowRight size={17} /><kbd aria-hidden="true">Enter</kbd></button></div> : !cloze && !typing && !flipped && <p className="review-hint">Thử nhớ nghĩa trước khi lật thẻ nhé.</p>}
     </> : <section className="empty-state"><div className="empty-icon"><CheckCircle2 size={32} /></div>
       <h2>{scheduled.length ? 'Hôm nay bạn đã làm rất tốt.' : words.length ? 'Không có từ nào trong lịch ôn' : onRemoveFromDeck ? 'Sổ này chưa có từ' : 'Thêm từ mới để bắt đầu ôn tập'}</h2>
       <p>{scheduled.length ? `Bạn đã ôn ${reviewed} từ trong phiên. Lần ôn tới: ${new Date(nextDue).toLocaleString('vi-VN')}.` : words.length ? 'Mở Danh sách từ để đưa từ đã bỏ ôn trở lại.' : onRemoveFromDeck ? 'Bấm Thêm từ đã lưu để chọn từ cho sổ này.' : 'Những từ bạn lưu trong sổ sẽ trở thành thẻ ôn tập ở đây.'}</p>
