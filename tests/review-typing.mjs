@@ -11,6 +11,7 @@ state.words = [
   { id: 'rice', word: '밥', meaning: 'cơm', context: '밥을 먹어요.', contextTranslation: 'Tôi ăn cơm.', level: 2, due: 1 },
   { id: 'water', word: '물', meaning: 'nước', level: 4, due: 1 },
   { id: 'coffee', word: '커피', meaning: 'cà phê', level: 0, due: 1 },
+  { id: 'book', word: '책', meaning: 'sách', context: '책을 읽어요.', contextTranslation: 'Tôi đọc sách.', level: 2, due: 1 },
 ];
 await writeFile(path.join(folder,'learning.json'), JSON.stringify(state));
 const env = { ...process.env, HARU_TEST_DATA: folder }; delete env.ELECTRON_RUN_AS_NODE;
@@ -34,6 +35,8 @@ try {
   expect((await page.evaluate(() => window.haru.load())).words[0].level).toBe(2);
   await input.fill('nháp');
   await input.dispatchEvent('keydown', { key: 'h', code: 'KeyH', ctrlKey: true, isComposing: true, bubbles: true });
+  await input.dispatchEvent('keydown', { key: 'j', code: 'KeyJ', ctrlKey: true, isComposing: true, bubbles: true });
+  await expect(page.locator('.answer-feedback')).toHaveCount(0);
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await input.press('Control+h');
   await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý phụ âm đầu ㅂ');
@@ -48,8 +51,10 @@ try {
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await page.getByRole('button', { name: 'Danh sách từ', exact: true }).click();
   await page.getByRole('textbox', { name: 'Tìm từ trong danh sách ôn tập', exact: true }).press('Control+h');
+  await page.getByRole('textbox', { name: 'Tìm từ trong danh sách ôn tập', exact: true }).press('Control+j');
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await page.getByRole('button', { name: 'Quay lại ôn thẻ', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toHaveCount(0);
   await input.fill('  밥.  ');
   await input.press('Enter');
   await expect(page.locator('.answer-feedback')).toContainText('Chính xác');
@@ -84,16 +89,28 @@ try {
   await expect(page.locator('.review-letter-hint')).toHaveText('Gợi ý chữ đầu 커…');
   await expect(page.locator('.review-container')).not.toContainText('커피');
   await expect(page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Xem đáp án', exact: true }).click();
+  await input.press('Control+j');
   await expect(page.locator('.answer-feedback')).toContainText('커피');
+  await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[2].reviewStats.total).toBe(1);
+  await nextButton.press('Control+j');
+  await expect(page.locator('.cloze-card h2')).toHaveText('cà phê');
   await expect(nextButton).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.cloze-card h2')).toHaveText('sách');
+  await page.getByRole('button', { name: 'Điền từ trong câu', exact: true }).click();
+  const clozeInput = page.getByRole('textbox', { name: 'Từ cần ôn 1', exact: true });
+  await clozeInput.dispatchEvent('keydown', { key: 'j', code: 'KeyJ', ctrlKey: true, repeat: true, bubbles: true });
+  await expect(page.locator('.answer-feedback')).toHaveCount(0);
+  await clozeInput.press('Control+j');
+  await expect(page.locator('.answer-feedback')).toContainText('책');
+  await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[3].level).toBe(0);
   await page.keyboard.press('Enter');
   await expect(page.locator('.review-korean-answer')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Hôm nay bạn đã làm rất tốt.' })).toBeVisible();
   await expect(page.getByText('Đã lưu trên máy', { exact: true })).toBeVisible();
   await app.close(); app = null;
   page = await launch();
-  await expect(page.getByRole('button', { name: 'Việt → Hàn', exact: true })).toHaveAttribute('aria-pressed','true');
-  expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('typing');
-  console.log('PASS: Ctrl+H reveals hint and preserves draft/focus; ignored during IME, lists, other modes and grading; Enter and SRS unchanged.');
+  await expect(page.getByRole('button', { name: 'Điền từ trong câu', exact: true })).toHaveAttribute('aria-pressed','true');
+  expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('cloze');
+  console.log('PASS: Ctrl+J reveals typed/cloze answers once, Enter advances, IME/list/repeat guards, hints and SRS persistence.');
 } finally { if (app) await app.close(); }

@@ -196,12 +196,16 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const scheduled = words.filter(word => !word.reviewPaused);
   const nextDue = scheduled.reduce((earliest, word) => Math.min(earliest, word.due), Infinity);
   const revealHint = () => { setHintVisible(true); firstInput.current?.focus(); };
+  const revealAnswer = () => commit(false);
   return <div className="review-container" onKeyDownCapture={event => {
-    if (!typing || showList || result || !hint || event.nativeEvent.isComposing) return;
-    if (event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.code === 'KeyH') {
-      event.preventDefault(); event.stopPropagation();
-      if (!event.repeat) revealHint();
-    }
+    if (!card || showList || result || event.nativeEvent.isComposing) return;
+    if (!event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    let action;
+    if ((typing || cloze) && event.code === 'KeyJ') action = revealAnswer;
+    else if (typing && hint && event.code === 'KeyH') action = revealHint;
+    else return;
+    event.preventDefault(); event.stopPropagation();
+    if (!event.repeat) action();
   }}>
     <div className="review-summary">
       <span><Layers size={17} />{due.length} {mixed ? 'từ còn lại trong lượt trộn' : practice ? 'từ trong lượt luyện riêng' : 'từ đến hạn'}</span>
@@ -224,7 +228,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
           </label> : <div className="review-sentence" lang="ko">{result ? <InlineKorean key={`answered-${card.id}`} text={question.text} /> : question.parts.map((part, index) => <React.Fragment key={index}><InlineKorean text={part} />{index < question.blanks.length && <input ref={index === 0 ? firstInput : undefined} aria-label={`Từ cần ôn ${index + 1}`} value={answers[index] || ''} onChange={event => { setAnswers(previous => ({ ...previous, [index]: event.target.value })); setMessage(''); }} autoComplete="off" spellCheck={false} placeholder="······" className="blank-input" />}</React.Fragment>)}</div>}
           {message && <p className="lookup-error" role="alert">{message}</p>}
           {typing && !result && hintVisible && <p className="review-letter-hint" role="status">Gợi ý{hint.endsWith('…') ? ' chữ đầu' : ' phụ âm đầu'} <strong lang="ko">{hint}</strong></p>}
-          {!result && <div className="exercise-actions"><button className="primary" type="submit"><Check size={17} />Kiểm tra từ</button>{typing && hint && <button className="secondary" type="button" disabled={hintVisible} aria-keyshortcuts="Control+H" onClick={revealHint}>Gợi ý chữ đầu <kbd aria-hidden="true">Ctrl + H</kbd></button>}<button className="text-button" type="button" onClick={() => commit(false)}>Xem đáp án</button></div>}
+          {!result && <div className="exercise-actions"><button className="primary" type="submit"><Check size={17} />Kiểm tra từ</button>{typing && hint && <button className="secondary" type="button" disabled={hintVisible} aria-keyshortcuts="Control+H" onClick={revealHint}>Gợi ý chữ đầu <kbd aria-hidden="true">Ctrl + H</kbd></button>}<button className="text-button" type="button" aria-keyshortcuts="Control+J" onClick={revealAnswer}>Xem đáp án <kbd aria-hidden="true">Ctrl + J</kbd></button></div>}
         </form>
         {result && <div className={`answer-feedback ${result.remembered ? 'success' : 'incorrect'}`} role="status">{result.remembered ? <CheckCircle2 size={19} /> : <CircleHelp size={19} />}<div><strong>{result.remembered ? 'Chính xác! Đã giãn lịch ôn.' : typing && answers[0]?.trim() ? 'Chưa đúng. Ôn lại sau 10 phút.' : 'Đã lưu để ôn lại sau 10 phút.'}</strong><span lang="ko">{card.word}{!result.remembered && Object.values(answers).some(Boolean) ? ` · Bạn đã điền: ${Object.values(answers).join(' / ')}` : ''}</span></div></div>}
         {typing && result && card.context && <p className="review-context-translation" lang="ko"><InlineKorean text={card.context} /></p>}
