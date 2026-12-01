@@ -91,7 +91,7 @@ export function validateState(value) {
   if (!value || value.version !== 1 || !Array.isArray(value.lessons) || !Array.isArray(value.words) || !Array.isArray(value.attempts)) throw new Error('Tệp dữ liệu Haru không đúng định dạng.');
   if (value.lessons.length > 200 || value.words.length > 20000 || value.attempts.length > 100000) throw new Error('Tệp dữ liệu vượt giới hạn.');
   if (value.preferences && (typeof value.preferences.autoAdvance !== 'boolean' || typeof value.preferences.pauseForExercise !== 'boolean')) throw new Error('Tùy chọn phát không hợp lệ.');
-  if (value.preferences?.reviewMode != null && !['cloze', 'flashcard'].includes(value.preferences.reviewMode)) throw new Error('Kiểu ôn tập không hợp lệ.');
+  if (value.preferences?.reviewMode != null && !['cloze', 'flashcard', 'typing'].includes(value.preferences.reviewMode)) throw new Error('Kiểu ôn tập không hợp lệ.');
   if (value.preferences?.dictionaryProvider != null && !['naver', 'papago'].includes(value.preferences.dictionaryProvider)) throw new Error('Nguồn tra từ không hợp lệ.');
   for (const lesson of value.lessons) {
     if (typeof lesson.id !== 'string' || typeof lesson.title !== 'string' || !Array.isArray(lesson.segments) || lesson.segments.length > 2000 || (lesson.videoId && !/^[\w-]{11}$/.test(lesson.videoId))) throw new Error('Bài học không hợp lệ.');
