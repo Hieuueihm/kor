@@ -197,12 +197,18 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
   const nextDue = scheduled.reduce((earliest, word) => Math.min(earliest, word.due), Infinity);
   const revealHint = () => { setHintVisible(true); firstInput.current?.focus(); };
   const revealAnswer = () => commit(false);
+  const canListen = !!card && (!(typing || cloze) || !!result);
+  const listenWord = () => {
+    onListen(card.word);
+    if (result) nextButton.current?.focus();
+  };
   return <div className="review-container" onKeyDownCapture={event => {
-    if (!card || showList || result || event.nativeEvent.isComposing) return;
+    if (!card || showList || event.nativeEvent.isComposing) return;
     if (!event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     let action;
-    if ((typing || cloze) && event.code === 'KeyJ') action = revealAnswer;
-    else if (typing && hint && event.code === 'KeyH') action = revealHint;
+    if (canListen && event.code === 'KeyL') action = listenWord;
+    else if (!result && (typing || cloze) && event.code === 'KeyJ') action = revealAnswer;
+    else if (!result && typing && hint && event.code === 'KeyH') action = revealHint;
     else return;
     event.preventDefault(); event.stopPropagation();
     if (!event.repeat) action();
@@ -239,7 +245,7 @@ export default function Review({ due, scheduledDue, words, lessons, mode, onMode
       </>}
       {result && exampleText && <ExampleTranslation key={`translation-${card.id}`} immediate text={exampleText} provided={exampleTranslation} source={current?.contextTranslationSource} onTranslated={value => onExampleTranslation?.(card.id, exampleText, value)} />}
       {result?.remembered && <Suspense fallback={<p className="field-help">Đang mở hình minh họa…</p>}><ReviewIllustration key={card.id} word={words.find(word => word.id === card.id) || card} onChange={onIllustration} /></Suspense>}
-      <div className="review-media">{clip && <button className="secondary" onClick={() => onClip(clip, !result && (cloze || typing))}><Youtube size={17} />Nghe trong video</button>}{(!(cloze || typing) || result) && <button className="text-button audio-button" onClick={() => onListen(card.word)}><Volume2 size={18} />Nghe phát âm</button>}</div>
+      <div className="review-media">{clip && <button className="secondary" onClick={() => onClip(clip, !result && (cloze || typing))}><Youtube size={17} />Nghe trong video</button>}{canListen && <button className="text-button audio-button" aria-keyshortcuts="Control+L" onClick={listenWord}><Volume2 size={18} />Nghe phát âm <kbd aria-hidden="true">Ctrl + L</kbd></button>}</div>
       {result ? <div className="review-next"><p>{result.remembered ? `Lần ôn tiếp theo sau ${[1, 3, 7, 14, 30, 60, 60][card.level]} ngày.` : 'Từ này sẽ xuất hiện lại sau 10 phút.'}</p><button ref={nextButton} className="primary" onClick={next} onKeyDown={event => { if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault(); }}>Từ tiếp theo <ArrowRight size={17} /><kbd aria-hidden="true">Enter</kbd></button></div> : !cloze && !typing && !flipped && <p className="review-hint">Thử nhớ nghĩa trước khi lật thẻ nhé.</p>}
     </> : <section className="empty-state"><div className="empty-icon"><CheckCircle2 size={32} /></div>
       <h2>{scheduled.length ? 'Hôm nay bạn đã làm rất tốt.' : words.length ? 'Không có từ nào trong lịch ôn' : onRemoveFromDeck ? 'Sổ này chưa có từ' : 'Thêm từ mới để bắt đầu ôn tập'}</h2>

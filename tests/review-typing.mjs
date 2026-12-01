@@ -25,11 +25,18 @@ async function launch() {
 }
 try {
   let page = await launch();
+  await page.evaluate(() => {
+    window.spokenWords = [];
+    window.speechSynthesis.speak = utterance => window.spokenWords.push({ text: utterance.text, lang: utterance.lang });
+    window.speechSynthesis.cancel = () => {};
+  });
   await page.getByRole('button', { name: 'Việt → Hàn', exact: true }).click();
   const input = page.getByRole('textbox', { name: 'Đáp án tiếng Hàn', exact: true });
   await expect(page.locator('.cloze-card h2')).toHaveText('cơm');
   await expect(page.locator('.review-container')).not.toContainText('밥');
   await expect(page.getByRole('button', { name: 'Nghe phát âm', exact: true })).toHaveCount(0);
+  await input.press('Control+l');
+  expect(await page.evaluate(() => window.spokenWords)).toEqual([]);
   await input.press('Enter');
   await expect(page.getByRole('alert')).toContainText('Nhập từ tiếng Hàn');
   expect((await page.evaluate(() => window.haru.load())).words[0].level).toBe(2);
@@ -64,6 +71,9 @@ try {
   expect(first.due - first.reviewedAt).toBe(7 * DAY);
   const nextButton = page.getByRole('button', { name: /Từ tiếp theo/ });
   await expect(nextButton).toBeFocused();
+  await page.keyboard.press('Control+l');
+  expect(await page.evaluate(() => window.spokenWords.at(-1))).toEqual({ text: '밥', lang: 'ko-KR' });
+  await expect(nextButton).toBeFocused();
   await page.keyboard.press('Control+h');
   await expect(page.locator('.review-letter-hint')).toHaveCount(0);
   await expect(nextButton).toBeFocused();
@@ -81,6 +91,9 @@ try {
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[1].level).toBe(0);
   const wrong = (await page.evaluate(() => window.haru.load())).words[1];
   expect(wrong.due - wrong.reviewedAt).toBe(10 * 60000);
+  await page.getByRole('button', { name: 'Nghe phát âm', exact: true }).click();
+  await expect(nextButton).toBeFocused();
+  expect(await page.evaluate(() => window.spokenWords.at(-1).text)).toBe('물');
   await expect(nextButton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.cloze-card h2')).toHaveText('cà phê');
@@ -91,6 +104,9 @@ try {
   await expect(page.getByRole('button', { name: 'Gợi ý chữ đầu', exact: true })).toBeDisabled();
   await input.press('Control+j');
   await expect(page.locator('.answer-feedback')).toContainText('커피');
+  await page.keyboard.press('Control+l');
+  expect(await page.evaluate(() => window.spokenWords.at(-1))).toEqual({ text: '커피', lang: 'ko-KR' });
+  await expect(nextButton).toBeFocused();
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[2].reviewStats.total).toBe(1);
   await nextButton.press('Control+j');
   await expect(page.locator('.cloze-card h2')).toHaveText('cà phê');
@@ -104,6 +120,16 @@ try {
   await clozeInput.press('Control+j');
   await expect(page.locator('.answer-feedback')).toContainText('책');
   await expect.poll(async () => (await page.evaluate(() => window.haru.load())).words[3].level).toBe(0);
+  const beforeListen = (await page.evaluate(() => window.haru.load())).words[3];
+  const beforeCount = await page.evaluate(() => window.spokenWords.length);
+  await nextButton.dispatchEvent('keydown', { key: 'l', code: 'KeyL', ctrlKey: true, isComposing: true, bubbles: true });
+  await nextButton.dispatchEvent('keydown', { key: 'l', code: 'KeyL', ctrlKey: true, repeat: true, bubbles: true });
+  expect(await page.evaluate(() => window.spokenWords.length)).toBe(beforeCount);
+  await page.keyboard.press('Control+l');
+  await page.keyboard.press('Control+l');
+  expect(await page.evaluate(() => window.spokenWords.slice(-2).map(word => word.text))).toEqual(['책', '책']);
+  await expect(nextButton).toBeFocused();
+  expect((await page.evaluate(() => window.haru.load())).words[3]).toEqual(beforeListen);
   await page.keyboard.press('Enter');
   await expect(page.locator('.review-korean-answer')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Hôm nay bạn đã làm rất tốt.' })).toBeVisible();
@@ -112,5 +138,5 @@ try {
   page = await launch();
   await expect(page.getByRole('button', { name: 'Điền từ trong câu', exact: true })).toHaveAttribute('aria-pressed','true');
   expect((await page.evaluate(() => window.haru.load())).preferences.reviewMode).toBe('cloze');
-  console.log('PASS: Ctrl+J reveals typed/cloze answers once, Enter advances, IME/list/repeat guards, hints and SRS persistence.');
+  console.log('PASS: Ctrl+L speaks the current Korean word after grading/reveal, repeat listening and focus for Enter, no pre-answer audio leak, IME/repeat guards and SRS preservation.');
 } finally { if (app) await app.close(); }
